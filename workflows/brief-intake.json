@@ -1,0 +1,291 @@
+{
+ "name": "Harborline demo: Brief Intake (SAMPLE DATA)",
+ "nodes": [
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000009",
+   "name": "Approved brief in",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "7b2c0000-0000-4000-8000-0000000000aa",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "harborline-brief-intake",
+    "authentication": "headerAuth",
+    "responseMode": "lastNode",
+    "options": {}
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "YOUR-INTAKE-LOCK-CREDENTIAL-ID",
+     "name": "Harborline demo: intake webhook lock (no one holds this key)"
+    }
+   },
+   "notes": "Locked with a header key that no one holds, so the public URL always refuses. The skill runs this workflow through n8n's MCP server instead."
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000002",
+   "name": "Read locations and briefs",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    224,
+    300
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values:batchGet?ranges=Locations!A:O&ranges=Briefs!A:A",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets.",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000003",
+   "name": "Check brief",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    448,
+    300
+   ],
+   "notes": "Why Code: checks a nested JSON brief against the Locations tab (field-by-field fact match, duplicate ID, outline size). Native IF/Filter nodes would need a dozen nodes that only reshape one item.",
+   "parameters": {
+    "jsCode": "const SHEET_ROWS = $('Read locations and briefs').first().json.valueRanges;\nconst trig = $('Approved brief in').first().json;\nconst input = trig.body || trig;\nconst errors = [];\nlet brief = null;\ntry { brief = JSON.parse(input.brief_json); } catch (e) { errors.push('brief_json is not valid JSON'); }\nconst approvedBy = String(input.approved_by || '').trim();\nif (!approvedBy) errors.push('approved_by is missing: a person must approve the brief');\n\nconst toObjects = (vr) => {\n  const [head = [], ...rows] = vr.values || [];\n  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));\n};\nconst locations = toObjects(SHEET_ROWS[0]);\nconst briefIds = (SHEET_ROWS[1].values || []).slice(1).map(r => r[0]);\n\nif (brief) {\n  for (const k of ['brief_id', 'location_id', 'keyword', 'outline', 'required_facts', 'target_word_count', 'title_suggestion', 'meta_description_suggestion']) {\n    if (!brief[k]) errors.push(`brief is missing ${k}`);\n  }\n  if (briefIds.includes(brief.brief_id)) errors.push(`brief ${brief.brief_id} is already in the Briefs tab`);\n  const loc = locations.find(l => l.location_id === brief.location_id);\n  if (!loc) errors.push(`location ${brief.location_id} is not in the Locations tab`);\n  else if (brief.required_facts) {\n    const f = brief.required_facts;\n    const same = (a, b) => String(a ?? '').trim() === String(b ?? '').trim();\n    const pairs = [['street', f.street], ['city', f.city], ['state', f.state], ['zip', f.zip], ['phone', f.phone],\n      ['office_hours', f.office_hours], ['gate_hours', f.gate_hours], ['unit_sizes', (f.unit_sizes || []).join(', ')]];\n    for (const [k, v] of pairs) if (!same(loc[k], v)) errors.push(`required fact ${k} does not match the Locations tab (\"${v}\" vs \"${loc[k]}\")`);\n  }\n  if (Array.isArray(brief.outline) && (brief.outline.length < 4 || brief.outline.length > 7)) errors.push('outline needs 4 to 7 sections');\n}\n\nconst ok = errors.length === 0;\nconst row = ok ? [brief.brief_id, $now.toISO(), brief.location_id, brief.keyword, brief.city, 'approved', approvedBy,\n  brief.test_mode || '', '', 'from skill: location-page-brief', JSON.stringify(brief)] : [];\nreturn [{ json: { ok, errors, brief_id: brief?.brief_id || '', row } }];\n"
+   }
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000004",
+   "name": "Brief OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    672,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000005",
+   "name": "Add to Briefs tab",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    896,
+    200
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values/Briefs!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {},
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ values: [$json.row] }) }}"
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets.",
+   "retryOnFail": false,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000006",
+   "name": "Accepted",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    1120,
+    200
+   ],
+   "parameters": {
+    "mode": "manual",
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a1",
+       "name": "result",
+       "value": "accepted: added to the Briefs tab with status approved",
+       "type": "string"
+      },
+      {
+       "id": "a2",
+       "name": "brief_id",
+       "value": "={{ $('Check brief').first().json.brief_id }}",
+       "type": "string"
+      },
+      {
+       "id": "a3",
+       "name": "sheet_range",
+       "value": "={{ $json.updates.updatedRange }}",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000007",
+   "name": "Rejected",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    896,
+    420
+   ],
+   "parameters": {
+    "mode": "manual",
+    "assignments": {
+     "assignments": [
+      {
+       "id": "r1",
+       "name": "result",
+       "value": "rejected: nothing written",
+       "type": "string"
+      },
+      {
+       "id": "r2",
+       "name": "brief_id",
+       "value": "={{ $json.brief_id }}",
+       "type": "string"
+      },
+      {
+       "id": "r3",
+       "name": "errors",
+       "value": "={{ $json.errors }}",
+       "type": "array"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "7b2c0000-0000-4000-8000-000000000008",
+   "name": "Overview",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -80,
+    -420
+   ],
+   "parameters": {
+    "width": 1300,
+    "height": 560,
+    "color": 1,
+    "content": "# Harborline demo: Brief Intake (SAMPLE DATA)\nThe hand-off from the Claude Code skill `location-page-brief` to the production line. Portfolio demo with a made-up brand; nothing here touches a real company.\n\n### How it works\n1. **In:** the skill calls this workflow through n8n's MCP server only after a person approves the brief. Inputs: `approved_by` and the brief as JSON text. No public webhook, so no shared key to store.\n2. **Check:** the brief's required facts (street, city, state, ZIP, phone, hours, unit sizes) must match the Locations tab exactly; the location must exist; the brief ID must be new; the outline must have 4 to 7 sections.\n3. **Write:** a passing brief is appended to the Briefs tab with status `approved`, where \"Harborline demo: Content Pipeline\" picks it up. A failing brief is rejected with the list of reasons and nothing is written.\n\n### Systems and access\n- **Google Sheet** `Harborline demo: content pipeline (SAMPLE DATA)`, through the Sheets API with the `Google Drive account` credential (the Sheets credential needs reconnecting).\n\n### If it fails\nThe sheet read retries 3 times. The append does not retry (a lost reply could add the row twice). Safe to re-run: a brief already in the tab is rejected as a duplicate.\n\n### Changes\n- 2026-12-04: Built."
+   }
+  }
+ ],
+ "connections": {
+  "Approved brief in": {
+   "main": [
+    [
+     {
+      "node": "Read locations and briefs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read locations and briefs": {
+   "main": [
+    [
+     {
+      "node": "Check brief",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check brief": {
+   "main": [
+    [
+     {
+      "node": "Brief OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Brief OK?": {
+   "main": [
+    [
+     {
+      "node": "Add to Briefs tab",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Rejected",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Add to Briefs tab": {
+   "main": [
+    [
+     {
+      "node": "Accepted",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Los_Angeles",
+  "availableInMCP": true
+ }
+}

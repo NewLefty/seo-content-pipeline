@@ -1,0 +1,233 @@
+{
+  "brief_id": "BR-HL-PLANO-01-climate-controlled-storage-20261204",
+  "created_at": "2026-12-04T22:52:18-08:00",
+  "created_by": "skill: location-page-brief",
+  "sample_data": true,
+  "location_id": "HL-PLANO-01",
+  "keyword": "climate controlled storage",
+  "city": "Plano",
+  "state": "TX",
+  "search_intent": {
+    "type": "Local, ready to rent",
+    "summary": "People in Plano comparing nearby facilities that have climate-controlled units. The results page is mostly directory listings (Storage.com, Yelp, StorageCafe, a 'best of' list), so searchers want unit sizes, hours, access and features at a glance, then a way to rent."
+  },
+  "title_suggestion": "Climate-Controlled Storage in Plano, TX | Harborline",
+  "meta_description_suggestion": "Climate-controlled storage units at Harborline Plano West, with keypad gate entry, video recording and online rental. See sizes, hours and directions.",
+  "outline": [
+    {
+      "h2": "Climate-Controlled Storage Units in Plano West",
+      "purpose": "Confirm the searcher is in the right place",
+      "must_cover": [
+        "that climate-controlled units are available on all three floors",
+        "who climate control suits (furniture, electronics, documents, keepsakes) as general advice",
+        "a link to rent online"
+      ]
+    },
+    {
+      "h2": "What Climate Control Protects Against in North Texas",
+      "purpose": "Answer the 'do I need it' question the directories skip",
+      "must_cover": [
+        "heat and humidity swings in general terms",
+        "the difference between climate-controlled and drive-up units, both offered here",
+        "no claims about exact temperature ranges"
+      ]
+    },
+    {
+      "h2": "Unit Sizes",
+      "purpose": "Match the directories' size lists",
+      "must_cover": [
+        "every listed unit size",
+        "a link to the size guide",
+        "point to online rental for current rates, never a price"
+      ]
+    },
+    {
+      "h2": "Access, Security and Moving In",
+      "purpose": "Cover the features the top results list",
+      "must_cover": [
+        "keypad gate entry and gate hours",
+        "24-hour video recording",
+        "freight elevators, drive-up units, hand carts",
+        "online rental and contactless move-in"
+      ]
+    },
+    {
+      "h2": "Hours, Address and Directions",
+      "purpose": "Give the NAP block directories lead with",
+      "must_cover": [
+        "full street address and phone",
+        "office hours and gate hours",
+        "nearby landmarks for directions"
+      ]
+    },
+    {
+      "h2": "Climate-Controlled Storage FAQ",
+      "purpose": "Answer People Also Ask questions that fit a facility page",
+      "must_cover": [
+        "the questions to answer below, short answers"
+      ]
+    }
+  ],
+  "questions_to_answer": [
+    "Do I need climate-controlled storage in Plano?",
+    "Is it allowed to sleep or live in a storage unit?",
+    "How much is climate-controlled storage in Plano? (answer: rates change; see current rates online, no figure)",
+    "What can I store in a climate-controlled unit?"
+  ],
+  "target_word_count": {
+    "min": 700,
+    "max": 1000
+  },
+  "required_facts": {
+    "name": "Harborline Self Storage, Plano West",
+    "street": "4810 Ridgeview Commons Dr",
+    "city": "Plano",
+    "state": "TX",
+    "zip": "75093",
+    "phone": "(469) 555-0142",
+    "office_hours": "Mon to Fri 9:30am to 6pm; Sat 9am to 5pm; Sun closed",
+    "gate_hours": "Every day 6am to 10pm",
+    "unit_sizes": [
+      "5x5",
+      "5x10",
+      "10x10",
+      "10x15",
+      "10x20",
+      "10x30"
+    ],
+    "climate_controlled": true,
+    "features": [
+      "climate-controlled units on all three floors",
+      "keypad gate entry",
+      "24-hour video recording",
+      "two freight elevators",
+      "drive-up units on the ground floor",
+      "free use of hand carts",
+      "online rental and contactless move-in"
+    ],
+    "vehicle_storage": "none",
+    "nearby_landmarks": [
+      "Legacy West",
+      "Dallas North Tollway at Spring Creek Pkwy"
+    ],
+    "page_url": "https://example.com/storage/plano-tx/plano-west"
+  },
+  "missing_facts": [],
+  "allowed_links": {
+    "location_page": "https://example.com/storage/plano-tx/plano-west",
+    "size_guide": "https://example.com/storage-unit-size-guide",
+    "rent_online": "https://example.com/rent-online",
+    "all_locations": "https://example.com/locations"
+  },
+  "do_not_say": [
+    "No prices, specials, discounts or move-in deals (rates change daily; point to online rental instead).",
+    "No fact that is not in Required facts. Where one is missing, write [NEEDS FACT: field].",
+    "No competitor names.",
+    "No claims about security beyond the listed features (no 'safest', no 'guaranteed')."
+  ],
+  "content_ideas": [
+    "A short 'climate-controlled or drive-up?' comparison, since this location has both",
+    "A storage FAQ answering 'is it illegal to sleep in a storage unit' (People Also Ask): living in a unit isn't allowed at self-storage facilities, phrased as general guidance for review",
+    "A Plano moving checklist page that links to this location",
+    "Related searches ask for prices, reviews and phone number: make the phone and online rental link easy to find; prices stay on the rental page, not in content"
+  ],
+  "competitor_notes": [
+    "Top 8 results: 4 Storage.com pages, Yelp, StorageCafe, ThreeBestRated, and a Facebook answers page. No single-operator facility page ranks in the top 8 for this query.",
+    "Directory facility pages run 800 to 1,150 words and use the same pattern: address heading, storage units with prices and move-in deals, location, office and access hours, features (admin fee, billing, access, security), reviews, nearby facilities.",
+    "Directory pages lead with prices and promotions ('$1 first month', '50% off first month'). Our pages must not; current rates belong on the rental page.",
+    "None of the read pages explain what climate control protects against or when it's worth it, which is a gap a facility page can fill.",
+    "Target 700 to 1,000 words: in line with the directory facility pages, without the review and nearby-facility filler.",
+    "Read for free: 4 of 7 pages. Yelp and StorageCafe answered 403 to a plain request, Facebook 400. One result (a directory listing for a real operator) was skipped on purpose."
+  ],
+  "gaps_vs_existing_page": [],
+  "serp_summary": {
+    "query": "climate controlled storage Plano TX",
+    "searched_at": "2026-12-04",
+    "top_results": [
+      {
+        "position": 1,
+        "title": "Public Storage - Plano - 3309 Alma Drive: Lowest Rates",
+        "url": "https://www.storage.com/self-storage/texas/plano/public-storage-plano-3309-alma-drive-213550/"
+      },
+      {
+        "position": 2,
+        "title": "SUNBELT SELF STORAGE - Updated December 2026",
+        "url": "https://m.yelp.com/biz/sunbelt-self-storage-plano"
+      },
+      {
+        "position": 3,
+        "title": "Advantage Storage - Plano Superior: Lowest Rates",
+        "url": "https://www.storage.com/self-storage/texas/plano/advantage-storage-plano-superior-155555/"
+      },
+      {
+        "position": 4,
+        "title": "Storage Star - 1960 Alma Drive, Plano, TX from $27",
+        "url": "https://www.storagecafe.com/storage/tx/plano/storage-star-1960-alma-drive/"
+      },
+      {
+        "position": 5,
+        "title": "3 Best Storage Units in Plano, TX - Expert Recommendations",
+        "url": "https://threebestrated.com/storage-units-in-plano-tx"
+      },
+      {
+        "position": 6,
+        "title": "Drive Up Storage Units in Plano, TX",
+        "url": "https://www.storage.com/self-storage/texas/plano/drive-up-storage-units/"
+      },
+      {
+        "position": 7,
+        "title": "Self Storage Units in Plano TX",
+        "url": "https://www.facebook.com/fb-answers/self-storage-units-in-plano-tx/"
+      },
+      {
+        "position": 8,
+        "title": "Competitor Self Storage West Plano: Lowest Rates",
+        "url": "https://www.storage.com/self-storage/texas/plano/competitor-self-storage-west-plano-248161/"
+      }
+    ],
+    "people_also_ask": [
+      "How much is storage in Texas?",
+      "Is it illegal to sleep in a climate-controlled storage unit?",
+      "Does Plano, Texas get snow?",
+      "What is cheaper than a storage unit?"
+    ]
+  },
+  "sources_read": [
+    {
+      "url": "https://www.storage.com/self-storage/texas/plano/public-storage-plano-3309-alma-drive-213550/",
+      "status": "ok",
+      "word_count": 1134
+    },
+    {
+      "url": "https://m.yelp.com/biz/sunbelt-self-storage-plano",
+      "status": "blocked",
+      "word_count": null
+    },
+    {
+      "url": "https://www.storage.com/self-storage/texas/plano/advantage-storage-plano-superior-155555/",
+      "status": "ok",
+      "word_count": 820
+    },
+    {
+      "url": "https://www.storagecafe.com/storage/tx/plano/storage-star-1960-alma-drive/",
+      "status": "blocked",
+      "word_count": null
+    },
+    {
+      "url": "https://threebestrated.com/storage-units-in-plano-tx",
+      "status": "ok",
+      "word_count": 2226
+    },
+    {
+      "url": "https://www.storage.com/self-storage/texas/plano/drive-up-storage-units/",
+      "status": "ok",
+      "word_count": 454
+    },
+    {
+      "url": "https://www.facebook.com/fb-answers/self-storage-units-in-plano-tx/",
+      "status": "blocked",
+      "word_count": null
+    }
+  ],
+  "test_mode": ""
+}

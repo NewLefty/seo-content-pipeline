@@ -1,0 +1,40 @@
+[
+  {
+    "url": "samples/pages/existing-aurora-south.html",
+    "domain": "local file",
+    "status": "ok",
+    "http_status": 200,
+    "seconds": 0.0,
+    "title": "Storage Aurora CO | Harborline Self Storage (SAMPLE PAGE)",
+    "meta_description": "Harborline Self Storage in Aurora, Colorado.",
+    "word_count": 254,
+    "headings": [
+      {
+        "level": "h1",
+        "text": "Harborline Self Storage Aurora South"
+      },
+      {
+        "level": "h2",
+        "text": "Storage Units"
+      },
+      {
+        "level": "h2",
+        "text": "Office Hours"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Harborline Self Storage Aurora South",
+        "text": "Welcome to Harborline Self Storage in Aurora, Colorado. We are located at 15770 E Cobalt Ridge Pkwy, Aurora, CO 80016, near E-470 and Smoky Hill Road. Call us at (720) 555-0119 to learn more about renting a storage unit with us. Our friendly team is happy to help you find the right space for your belongings, whether you are moving, decluttering, renovating or just need a little extra room at home."
+      },
+      {
+        "heading": "Storage Units",
+        "text": "We offer a range of storage unit sizes including 5x5, 5x10, 10x10, 10x15, 10x20 and 10x30 units. Many of our units are drive-up, which makes loading and unloading easy. Interior units are heated and cooled. Stop by the office to see which units are available today and to pick up boxes, tape and other packing supplies for your move."
+      },
+      {
+        "heading": "Office Hours",
+        "text": "Our office is open Monday through Friday from 9am to 6pm and Saturday from 9am to 4pm. We are closed on Sunday. You can reach us by phone during office hours with any questions about your unit or your account. We look forward to helping you with all of your storage needs in Aurora and the surrounding area. Harborline Self Storage keeps your things protected with keypad gate entry and 24-hour video"
+      }
+    ]
+  }
+]

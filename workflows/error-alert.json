@@ -1,0 +1,184 @@
+{
+ "name": "Harborline demo: Error Alert (SAMPLE DATA)",
+ "nodes": [
+  {
+   "id": "8c3d0000-0000-4000-8000-000000000001",
+   "name": "Pipeline run failed",
+   "type": "n8n-nodes-base.errorTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "8c3d0000-0000-4000-8000-000000000002",
+   "name": "Email alert",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    224,
+    300
+   ],
+   "webhookId": "8c3d0000-0000-4000-8000-0000000000aa",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "parameters": {
+    "resource": "message",
+    "operation": "send",
+    "sendTo": "you@example.com",
+    "subject": "={{ '[Harborline demo failed] ' + $json.workflow.name }}",
+    "emailType": "text",
+    "message": "={{ 'Workflow: ' + $json.workflow.name + '\\nFailed step: ' + ($json.execution.lastNodeExecuted || 'unknown') + '\\nError: ' + ($json.execution.error?.message || 'no message') + '\\nRun: ' + ($json.execution.id || 'n/a') + '\\nLink: ' + ($json.execution.url || 'n/a') + '\\nTime: ' + $now.toISO() + '\\n\\nPortfolio demo (sample data). Any brief this run was drafting is now marked failed in the Briefs tab. To retry it, set its status back to approved.' }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "YOUR-GMAIL-CREDENTIAL-ID",
+     "name": "Gmail account"
+    }
+   }
+  },
+  {
+   "id": "8c3d0000-0000-4000-8000-000000000003",
+   "name": "Read briefs",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    448,
+    300
+   ],
+   "notes": "Why HTTP: Google Sheets node considered. Its credential needs reconnecting, so this calls the Sheets API with the Drive credential (drive scope covers Sheets).",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "parameters": {
+    "method": "GET",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values/Briefs!A:I",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   }
+  },
+  {
+   "id": "8c3d0000-0000-4000-8000-000000000004",
+   "name": "Find this run's briefs",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    672,
+    300
+   ],
+   "notes": "Why Code: Filter considered. The sheet comes back as one array of rows; finding row numbers by run ID and status in it is one short loop.",
+   "parameters": {
+    "jsCode": "const runId = String($('Pipeline run failed').first().json.execution?.id || '');\nconst err = $('Pipeline run failed').first().json.execution;\nconst note = ('Failed at ' + (err?.lastNodeExecuted || 'unknown step') + ': ' + String(err?.error?.message || 'no message')).slice(0, 300);\nconst rows = ($input.first().json.values || []).slice(1);\nconst out = [];\nrows.forEach((r, i) => { if (r[8] === runId && r[5] === 'drafting') out.push({ json: { row: i + 2, note } }); });\nreturn out;"
+   }
+  },
+  {
+   "id": "8c3d0000-0000-4000-8000-000000000005",
+   "name": "Mark brief failed",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    896,
+    300
+   ],
+   "notes": "Why HTTP: Google Sheets node considered. Its credential needs reconnecting, so this calls the Sheets API with the Drive credential (drive scope covers Sheets).",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values:batchUpdate",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ valueInputOption: 'RAW', data: [{ range: 'Briefs!F' + $json.row, values: [['failed']] }, { range: 'Briefs!J' + $json.row, values: [[$json.note]] }] }) }}",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   }
+  },
+  {
+   "id": "8c3d0000-0000-4000-8000-000000000006",
+   "name": "Overview",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -80,
+    -360
+   ],
+   "parameters": {
+    "width": 1100,
+    "height": 520,
+    "color": 1,
+    "content": "# Harborline demo: Error Alert (SAMPLE DATA)\nError handler for \"Harborline demo: Content Pipeline\". Portfolio demo with a made-up brand.\n\n### How it works\n1. **Alert:** sends an alert email the workflow, failed step, error and run link (Gmail is the verified alert path).\n2. **Mark failed:** finds the briefs that run had marked `drafting` and sets them to `failed` with the error, so a brief never sits stuck in `drafting`.\n\n### Systems and access\n- **Gmail:** `Gmail account`.\n- **Google Sheet:** Sheets API with `Google Drive account`.\n\n### If it fails\nn8n doesn't run an error workflow for its own error workflow; check failed executions. n8n runs error workflows only for production runs (schedule or production-mode test runs), not manual ones. Safe to re-run.\n\n### Changes\n- 2026-12-04: Built."
+   }
+  }
+ ],
+ "connections": {
+  "Pipeline run failed": {
+   "main": [
+    [
+     {
+      "node": "Email alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email alert": {
+   "main": [
+    [
+     {
+      "node": "Read briefs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read briefs": {
+   "main": [
+    [
+     {
+      "node": "Find this run's briefs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Find this run's briefs": {
+   "main": [
+    [
+     {
+      "node": "Mark brief failed",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Los_Angeles"
+ }
+}

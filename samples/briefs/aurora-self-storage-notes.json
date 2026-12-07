@@ -1,0 +1,48 @@
+{
+  "keyword": "self storage",
+  "search_intent": {
+    "type": "Local, comparing options",
+    "summary": "People in Aurora looking for a storage facility nearby. The results page is directories, Yelp lists and Facebook posts, so searchers compare unit sizes, hours, access, security and what they can store before picking one."
+  },
+  "title_suggestion": "Self Storage in Aurora, CO | Harborline Aurora South",
+  "meta_description_suggestion": "Heated and cooled storage units and drive-up units at Harborline Aurora South near E-470 and Smoky Hill Rd. See unit sizes, hours and how to rent online.",
+  "outline": [
+    {"h2": "Self Storage Units in Aurora South", "purpose": "Confirm the searcher is in the right place", "must_cover": ["heated and cooled interior units and drive-up units", "uncovered parking for cars and small trailers", "a link to rent online"]},
+    {"h2": "Unit Sizes and Choosing the Right One", "purpose": "Fix the existing page's size list and add help choosing", "must_cover": ["every listed unit size, and only those", "general guidance on what fits in small, medium and large units", "a link to the size guide"]},
+    {"h2": "Heated and Cooled Units", "purpose": "Answer 'do I need climate control' (a top result's FAQ question)", "must_cover": ["what heated and cooled units protect against, in general terms", "that drive-up units are also available"]},
+    {"h2": "Security and Access", "purpose": "The existing page buries this in its last paragraph", "must_cover": ["keypad gate entry", "24-hour video recording", "gate hours"]},
+    {"h2": "Hours, Address and Directions", "purpose": "Give the NAP block in one place", "must_cover": ["full street address and phone", "office hours and gate hours", "nearby landmarks (E-470 at Smoky Hill Rd, Southlands)"]},
+    {"h2": "Self Storage FAQ", "purpose": "Answer common questions from the top results and People Also Ask", "must_cover": ["the questions to answer below, short answers"]}
+  ],
+  "questions_to_answer": [
+    "What size storage unit do I need?",
+    "What can't I store in a storage unit?",
+    "Can you sleep or live in a storage unit?",
+    "Do you sell boxes and packing supplies?"
+  ],
+  "target_word_count": {"min": 650, "max": 950},
+  "content_ideas": [
+    "A 'what can't I store' section (a top result's FAQ covers it; the existing page doesn't)",
+    "A sizing guide section, since the top national result spends most of its page on sizes",
+    "People Also Ask here is mostly about Aurora itself (safest areas, Uber, cost of living); those fit a 'moving to Aurora' blog post, not a facility page",
+    "The existing page mentions packing supplies in passing; answer it in the FAQ"
+  ],
+  "competitor_notes": [
+    "Top 8 results: a national brand's city page, two Yelp lists, two Facebook pages, SpareFoot, a Storage.com facility page, and a storage-directory listing. No single-facility page in the top 8.",
+    "Read for free: 2 of 8. Yelp and SpareFoot answered 403, Facebook 400, and one directory had a broken security certificate. A paid reader was not used: two readable pages plus the result titles were enough for this gap check, and it kept the test spend down.",
+    "The national brand's page is 6,300 words, mostly unit cards; its FAQ covers cost, deals, sizes, climate control, drive-up, 24-hour access, security, car-sized units, packing, and what you can't store.",
+    "The Storage.com facility page (950 words) follows the directory pattern: address, units with prices, location, office and access hours, features, reviews.",
+    "Target 650 to 950 words: well above the existing page (254 words) and in line with the directory facility page."
+  ],
+  "gaps": [
+    "WRONG FACT: the existing page lists a 10x30 unit; the location data lists 5x5, 5x10, 10x10, 10x15 and 10x20 only. Fix before anything else.",
+    "Gate hours are missing from the existing page and from the location data. The new draft will show [NEEDS FACT: gate_hours]; the location manager needs to supply them.",
+    "Meta description is 44 characters ('Harborline Self Storage in Aurora, Colorado.'); aim for 120 to 160.",
+    "Only 3 headings and 254 words; top results cover sizes, hours, access, security and an FAQ as separate sections.",
+    "No guidance on choosing a unit size and no link to the size guide.",
+    "No explanation of heated and cooled units or when they're worth it (a top result's FAQ asks 'Do I need climate-controlled storage?').",
+    "No FAQ. The top national result answers what you can't store, packing, and security features.",
+    "Security (keypad gate, video recording) is only in the last paragraph; give it its own section.",
+    "No link to rent online, so the page has no clear next step."
+  ]
+}

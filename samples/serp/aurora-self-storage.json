@@ -1,0 +1,68 @@
+[
+ {
+  "apify_run": "nqXzJsQQV0QDrScjr",
+  "searchQuery": {
+   "term": "self storage Aurora CO",
+   "countryCode": "US",
+   "languageCode": "en",
+   "device": "DESKTOP",
+   "page": 1
+  },
+  "organicResults": [
+   {
+    "position": 1,
+    "title": "Drive-Up Access Storage Units Near You in Aurora, CO",
+    "url": "https://www.publicstorage.com/self-storage-co-aurora/drive-up-access?&page=3"
+   },
+   {
+    "position": 2,
+    "title": "TOP 10 BEST Storage Unit in Aurora, CO - (2026 Guide)",
+    "url": "https://www.yelp.com/search?find_desc=Storage+Unit&find_loc=Aurora%2C+CO"
+   },
+   {
+    "position": 3,
+    "title": "CubeSmart Self Storage | Aurora CO",
+    "url": "https://www.facebook.com/CubeSmartSelfStorage.Aurora.6731/"
+   },
+   {
+    "position": 4,
+    "title": "What are good self storage places and how much do ...",
+    "url": "https://www.facebook.com/groups/633939473638878/posts/2296077527425056/"
+   },
+   {
+    "position": 5,
+    "title": "Climate Controlled Storage in Aurora, CO (From $8.00)",
+    "url": "https://www.sparefoot.com/Aurora-CO-self-storage/climate-controlled.html?page=7"
+   },
+   {
+    "position": 6,
+    "title": "Mini U Storage - Aurora: Lowest Rates",
+    "url": "https://www.storage.com/self-storage/colorado/aurora/mini-u-storage-aurora-219167/"
+   },
+   {
+    "position": 7,
+    "title": "TOP 10 BEST Storage Facilities near Aurora, CO 80014",
+    "url": "https://www.yelp.com/search?find_desc=Storage+Facilities&find_loc=Aurora%2C+CO+80014"
+   },
+   {
+    "position": 8,
+    "title": "225 Self Storage in Aurora, Colorado, United States",
+    "url": "https://www.selfstoragetracker.com/Contents/Storage_Deatils.aspx?Storage_id=2701"
+   }
+  ],
+  "peopleAlsoAsk": [
+   {
+    "question": "Can you sleep in a storage facility?"
+   },
+   {
+    "question": "What are the safest areas of Aurora, Colorado?"
+   },
+   {
+    "question": "Is there Uber in Aurora, Colorado?"
+   },
+   {
+    "question": "Is Aurora, Colorado an expensive place to live?"
+   }
+  ]
+ }
+]

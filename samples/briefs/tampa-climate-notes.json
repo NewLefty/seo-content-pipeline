@@ -1,0 +1,43 @@
+{
+  "keyword": "climate controlled storage",
+  "search_intent": {
+    "type": "Local, ready to rent",
+    "summary": "People in Tampa comparing nearby facilities with climate-controlled units, often unsure whether they need it in Tampa's heat and humidity. The results mix national-brand city pages, single-facility pages and a Reddit thread asking 'climate controlled or not', so searchers want a clear reason to choose climate control, then sizes, hours and a way to rent."
+  },
+  "title_suggestion": "Climate-Controlled Storage in Tampa, FL | Harborline",
+  "meta_description_suggestion": "Looking for climate-controlled storage in Tampa? See unit sizes, gate and office hours, and directions for Harborline Tampa Westshore, then rent online.",
+  "outline": [
+    {"h2": "Climate-Controlled Storage in Tampa Westshore", "purpose": "Confirm the searcher is in the right place", "must_cover": ["that this location has climate-controlled units with humidity control, as listed in the location data", "who climate control suits (furniture, electronics, documents, photos, keepsakes) as general advice", "a link to rent online"]},
+    {"h2": "Why Humidity Matters for Storage in Tampa", "purpose": "Fill the gap the top results skip: what climate control actually protects against here", "must_cover": ["Tampa's heat and humidity in general terms", "what humidity does to wood, leather, paper, photos, vinyl and electronics", "the difference between temperature control and humidity control", "no exact temperature or humidity figures, and no flood-proof or hurricane-proof claims"]},
+    {"h2": "Is Climate Control Worth It?", "purpose": "Answer the People Also Ask and Reddit question directly", "must_cover": ["when it's worth it: long stays, wood furniture, electronics, documents, anything with sentimental value", "when it may not matter: short stays of durable items like tools or plastic bins", "packing tips that lower mold risk, phrased as general guidance"]},
+    {"h2": "Unit Sizes", "purpose": "Match the size lists every top result shows", "must_cover": ["every listed unit size", "a link to the size guide", "point to online rental for current rates, never a price"]},
+    {"h2": "Access, Security and Moving In", "purpose": "Cover the features the facility pages list", "must_cover": ["gate entry and gate hours", "video recording", "elevator and covered loading area", "online rental and contactless move-in"]},
+    {"h2": "Hours, Address and Directions", "purpose": "Give the address, phone and hours block the top results lead with", "must_cover": ["full street address and phone", "office hours and gate hours", "nearby landmarks for directions"]},
+    {"h2": "Climate-Controlled Storage FAQ", "purpose": "Answer People Also Ask questions that fit a facility page", "must_cover": ["the questions to answer below, short answers"]}
+  ],
+  "questions_to_answer": [
+    "Is climate-controlled storage worth it in Tampa?",
+    "Can mold grow in a climate-controlled storage unit? (answer: humidity control lowers the risk, but store items clean and dry; no guarantee)",
+    "How much is climate-controlled storage in Tampa? (answer: rates change; see current rates online, no figure)",
+    "Can I sleep or live in a storage unit? (general guidance for review: not allowed at self-storage facilities)",
+    "What should I keep in a climate-controlled unit?",
+    "Can I store a car, boat or RV here? (answer from the location data)"
+  ],
+  "target_word_count": {"min": 900, "max": 1300},
+  "content_ideas": [
+    "A 'packing for Tampa humidity' section or follow-up post: clean and dry items first, breathable covers instead of sealed plastic, gaps between boxes and walls. Answers the mold question without promising anything.",
+    "A hurricane-season storage checklist page that links here, written as general advice, with no claims that the building is flood-safe or storm-proof",
+    "A short answer for people storing for one month during a move, since the Reddit result shows locals asking exactly that",
+    "Related searches ask for prices, reviews, 'near me' and 'best': make the phone number and online rental link easy to find, keep prices on the rental page, and show reviews only if they're real",
+    "Directions from Tampa International Airport and Westshore Plaza for people relocating or traveling for work"
+  ],
+  "competitor_notes": [
+    "Top 8: two national-brand city pages (Extra Space, Public Storage) at 1 and 2, single-facility operator pages at 3, 4 and 7 (Safeguard, Compass, Store Space), a directory (StorageCafe) at 5, a national-brand city page (CubeSmart) at 6, and a 7-year-old Reddit thread at 8.",
+    "Read for free: 4 of 6. Total words on the page: Extra Space 1,559, Public Storage 6,681, Safeguard 4,231, Compass 3,102. Those totals include navigation, unit and price grids, reviews and footers, and the reader can't separate them from the actual copy, so prose is much shorter than the totals suggest.",
+    "Target 900 to 1,300 words: enough for the seven sections and a six-question FAQ without the unit grids, reviews and filler that inflate the totals. The humidity and 'worth it' sections are the main gap to fill, so they get the extra room.",
+    "The city pages lead with prices ('from $9', 'average $112', 'around $147') and the facility pages push deals (Safeguard mentions promos, deals or discounts 15 times). Our page must not; current rates belong on the rental page.",
+    "Humidity comes up only twice each on two of the four pages. None explain mold risk or when climate control is worth it, though both are People Also Ask questions and the Reddit thread asks the same thing.",
+    "The facility pages add sections for students, military, businesses and boat or vehicle storage tied to their area. Only use what's in our location data.",
+    "Blocked: StorageCafe answered 403, and CubeSmart returned only 63 words (needs a browser). I didn't use a paid reader because 4 pages were enough."
+  ]
+}

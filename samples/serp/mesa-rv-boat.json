@@ -1,0 +1,68 @@
+[
+ {
+  "apify_run": "aCDj5YD6JVjHS9Aln",
+  "searchQuery": {
+   "term": "boat and RV storage Mesa AZ",
+   "countryCode": "US",
+   "languageCode": "en",
+   "device": "DESKTOP",
+   "page": 1
+  },
+  "organicResults": [
+   {
+    "position": 1,
+    "title": "RV & Boat Storage in Mesa, AZ (from $33)",
+    "url": "https://www.extraspace.com/storage/facilities/us/arizona/mesa/id/rv-boat-storage/"
+   },
+   {
+    "position": 2,
+    "title": "Storage Facility in Mesa AZ | Mesa RV-Boat & Self Storage",
+    "url": "https://www.mesarv-boatandselfstorageonpowerroad.com/"
+   },
+   {
+    "position": 3,
+    "title": "Happy Wife RV, Boat & Trailer Storage : Home",
+    "url": "https://www.happywifestorage.com/"
+   },
+   {
+    "position": 4,
+    "title": "202 RV Valet Storage | Enclosed RV & Boat Storage in Mesa, AZ",
+    "url": "https://www.202rvstorage.com/"
+   },
+   {
+    "position": 5,
+    "title": "Mesa RV, Boat & Self Storage on Power Road",
+    "url": "https://m.yelp.com/biz/mesa-rv-boat-and-self-storage-mesa"
+   },
+   {
+    "position": 6,
+    "title": "Mesa RV Storage: Safe Storage for RVs, Trailers, and More.",
+    "url": "https://www.safervstorage.com/"
+   },
+   {
+    "position": 7,
+    "title": "RV & Boat Storage in Mesa, AZ at 1921 West 1st Avenue",
+    "url": "https://www.recnationstorage.com/storage-facility/az/mesa/1921-west-1st-avenue/"
+   },
+   {
+    "position": 8,
+    "title": "TreeLine Boat & RV Storage",
+    "url": "https://www.treelinestorage.com/"
+   }
+  ],
+  "peopleAlsoAsk": [
+   {
+    "question": "What is the average cost of storing an RV?"
+   },
+   {
+    "question": "What is the cheapest way to store a boat?"
+   },
+   {
+    "question": "Where can I find RV storage facilities in Mesa, Arizona?"
+   },
+   {
+    "question": "Can I store my boat in a storage unit?"
+   }
+  ]
+ }
+]

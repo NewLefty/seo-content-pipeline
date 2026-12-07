@@ -1,0 +1,681 @@
+{
+ "name": "Harborline demo: Content Pipeline (SAMPLE DATA)",
+ "nodes": [
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000001",
+   "name": "Every 15 minutes",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    80,
+    260
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 15
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000002",
+   "name": "Read sheet",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    304,
+    260
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values:batchGet?ranges=Locations!A:O&ranges=Briefs!A:K&ranges='Review Queue'!A:U",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets.",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000003",
+   "name": "Pick approved briefs",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    528,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const vr = $input.first().json.valueRanges;\nconst toObjects = (v) => {\n  const [head = [], ...rows] = v.values || [];\n  return rows.map((r, i) => ({ _row: i + 2, ...Object.fromEntries(head.map((h, j) => [h, r[j] ?? ''])) }));\n};\nconst locations = toObjects(vr[0]);\nconst briefs = toObjects(vr[1]);\nconst queue = toObjects(vr[2]);\nconst MAX_PER_RUN = 3;\nconst approved = briefs.filter(b => b.status === 'approved').slice(0, MAX_PER_RUN);\nconst runId = String($execution.id);\nconst startedAt = $now.toISO();\nreturn approved.map(b => {\n  const brief = JSON.parse(b.brief_json);\n  const location = locations.find(l => l.location_id === b.location_id) || null;\n  // Latest draft per other location, for the similarity check\n  const others = {};\n  for (const d of queue) if (d.location_id !== b.location_id && d.draft_markdown) others[d.location_id] = { location_id: d.location_id, draft: d.draft_markdown };\n  return { json: {\n    run_id: runId, started_at: startedAt, briefs_found: approved.length, brief_row: b._row,\n    brief, location, all_cities: locations.map(l => l.city), other_drafts: Object.values(others),\n    test_mode: b.test_mode || brief.test_mode || '',\n  } };\n});\n"
+   },
+   "notes": "Why Code: Filter + Limit considered. The Sheets API returns three tabs as row arrays; turning them into briefs with their location row and the other locations' drafts is one short loop instead of 5+ glue nodes. Returns nothing when no brief is approved, so an empty run stops here and logs nothing.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000004",
+   "name": "Mark drafting",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    752,
+    260
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values:batchUpdate",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {},
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ valueInputOption: 'RAW', data: [{ range: 'Briefs!F' + $json.brief_row, values: [['drafting']] }, { range: 'Briefs!I' + $json.brief_row, values: [[$json.run_id]] }] }) }}"
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets.",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000005",
+   "name": "Build draft request",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1080,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const it = $('Pick approved briefs').item.json;\nconst b = it.brief;\nconst loc = it.location;\nif (!loc) throw new Error(`Location ${b.location_id} is not in the Locations tab`);\nconst facts = {\n  name: loc.name, street: loc.street, city: loc.city, state: loc.state, zip: loc.zip, phone: loc.phone,\n  office_hours: loc.office_hours, gate_hours: loc.gate_hours, unit_sizes: loc.unit_sizes,\n  climate_controlled: loc.climate_controlled, features: loc.features, vehicle_storage: loc.vehicle_storage,\n  nearby_landmarks: loc.nearby_landmarks,\n};\nconst MODEL = 'anthropic/claude-sonnet-5.5';\nconst LABEL = 'AI DRAFT: needs human review before external use';\nconst system = `You write location landing pages for Harborline Self Storage, a sample brand used in a demo.\n\nRules:\n1. Use only the facts in REQUIRED FACTS for anything about this facility. Do not add any other fact about it: no extra features, no unit sizes that are not listed, no years in business, awards, staff names, reviews, ratings, distances or drive times.\n2. Never mention prices, rates, specials, discounts, deals, free months or move-in offers. For pricing, say visitors can see current rates and rent online, and link to the rent_online page.\n3. If the outline needs a fact that is missing or empty in REQUIRED FACTS, write [NEEDS FACT: field_name] in its place. Never guess a missing fact.\n4. Use the outline's H2 headings exactly as given, in the same order, as markdown \"## \" headings. You may add \"### \" subheadings.\n5. Answer the QUESTIONS TO ANSWER inside the sections where they fit.\n6. Length: between ${b.target_word_count.min} and ${b.target_word_count.max} words; aim for about ${Math.round((b.target_word_count.min + b.target_word_count.max) / 2)} words of body text.\n7. Links: only URLs from ALLOWED LINKS, written as markdown links.\n8. You may name nearby_landmarks, nothing else about the area.\n9. Plain, helpful tone. No hype (\"best\", \"safest\", \"guaranteed\", \"#1\").\n\nReply in exactly this format and nothing else:\nTITLE: <page title, 30 to 60 characters>\nMETA: <meta description, 120 to 160 characters>\n---\n${LABEL}\n# <H1>\n<page body in markdown>`;\nconst user = `KEYWORD: ${b.keyword}\nSEARCH INTENT: ${b.search_intent?.type || ''}. ${b.search_intent?.summary || ''}\nSUGGESTED TITLE: ${b.title_suggestion}\nSUGGESTED META: ${b.meta_description_suggestion}\n\nOUTLINE (H2 headings and what each must cover):\n${b.outline.map((s, i) => `${i + 1}. ${s.h2}\\n   - ${(s.must_cover || []).join('\\n   - ')}`).join('\\n')}\n\nQUESTIONS TO ANSWER:\n${b.questions_to_answer.map(q => '- ' + q).join('\\n')}\n\nREQUIRED FACTS (the only facility facts you may use):\n${JSON.stringify(facts, null, 1)}\n\nALLOWED LINKS:\n${JSON.stringify(b.allowed_links, null, 1)}`;\nconst fail = it.test_mode === 'fail';\nreturn { json: { ...it, facts, label: LABEL, draft_model: MODEL,\n  draft_request: { model: fail ? 'anthropic/not-a-real-model-test' : MODEL,\n    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],\n    temperature: 0.3, max_tokens: 8000, reasoning: { effort: 'low' }, usage: { include: true } } } };\n",
+    "mode": "runOnceForEachItem"
+   },
+   "notes": "Why Code: builds the drafting prompt from the brief (outline, questions, allowed links) and the Locations tab facts; a Set node can't loop over the outline. Test hook: test_mode 'fail' sends an unknown model so the error alert can be proven.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000006",
+   "name": "Planted bad draft test?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1304,
+    260
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "t1",
+       "leftValue": "={{ $json.test_mode }}",
+       "rightValue": "bad_draft",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000007",
+   "name": "Plant bad draft (test only)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1700,
+    760
+   ],
+   "parameters": {
+    "jsCode": "// TEST ONLY: builds a deliberately bad draft so we can prove the audit catches each problem.\nconst ctx = $input.item.json;\nconst src = ctx.other_drafts[ctx.other_drafts.length - 1];\nif (!src) throw new Error('bad_draft test needs another location\\'s draft in the Review Queue first');\nconst vr = $('Read sheet').first().json.valueRanges[0].values;\nconst head = vr[0];\nconst srcLoc = Object.fromEntries(head.map((h, i) => [h, (vr.find(r => r[0] === src.location_id) || [])[i] || '']));\nconst loc = ctx.location;\nlet body = src.draft.replace(/^TITLE:.*\\nMETA:.*\\n+/, '')\n  .split(srcLoc.city).join(loc.city)\n  .split(srcLoc.state).join(loc.state)\n  .split(srcLoc.street).join('1200 Main St')          // wrong street address\n  .replace(ctx.label + '\\n', '').replace(ctx.label, ''); // AI label removed\n// The source location's phone is left in, so the page shows the wrong phone number.\n// Remove the second H2 section.\nconst parts = body.split(/\\n(?=## )/);\nif (parts.length > 2) parts.splice(2, 1);\nbody = parts.join('\\n');\n// Invented promotion right after the H1, plus a dead link and an unapproved link at the end.\nbody = body.replace(/^(# .+)$/m, (h1) => h1 + '\\n\\nMove in this week and get your first month for $1. Ask about our 50% off special!');\nbody += '\\n\\nRead our [2026 storage tips guide](https://example.org/storage-tips-guide-2026) and [claim your free month](https://example.com/free-month-promo).';\nreturn { json: { ...ctx, draft_request: undefined,\n  title: `Self Storage Units in ${loc.city} | Best Prices, First Month Free, Climate Controlled`,\n  meta_description: 'Cheap storage near you.', body, draft_cost: 0, draft_tokens: { in: 0, out: 0 },\n  draft_model: `planted bad draft (copied from ${src.location_id})`, planted_bad_draft: true } };\n",
+    "mode": "runOnceForEachItem"
+   },
+   "notes": "Why Code: TEST ONLY. Builds a deliberately bad draft (copied from another location, wrong address and phone, invented promotion, a section removed, AI label removed, a dead link and an unapproved link) so the audit can be proven against known problems. Runs only for briefs with test_mode bad_draft.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000008",
+   "name": "Draft with Claude",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1700,
+    260
+   ],
+   "notes": "Why HTTP: OpenRouter chat completions (Claude Sonnet 5.5), returns tokens and cost per call. Retries once; a second failure stops the run and the error workflow sends an alert email and marks the brief failed.",
+   "parameters": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.draft_request) }}",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "YOUR-OPENROUTER-CREDENTIAL-ID",
+     "name": "OpenRouter Bearer"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000009",
+   "name": "Read draft",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1924,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const ctx = $('Build draft request').item.json;\nconst res = $input.item.json;\nconst text = res.choices?.[0]?.message?.content || '';\nconst m = text.match(/^\\s*TITLE:\\s*(.+)\\n\\s*META:\\s*(.+)\\n\\s*---\\s*\\n([\\s\\S]+)$/);\nif (!m) throw new Error('Draft reply was not in the TITLE / META / --- format: ' + text.slice(0, 200));\nreturn { json: { ...ctx, draft_request: undefined, title: m[1].trim(), meta_description: m[2].trim(), body: m[3].trim(),\n  draft_cost: Number(res.usage?.cost || 0), draft_tokens: { in: res.usage?.prompt_tokens || 0, out: res.usage?.completion_tokens || 0 },\n  planted_bad_draft: false } };\n",
+    "mode": "runOnceForEachItem"
+   },
+   "notes": "Why Code: splits the model's TITLE / META / body reply and fails loudly if the format is wrong.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000010",
+   "name": "Audit rules",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2320,
+    340
+   ],
+   "parameters": {
+    "jsCode": "const d = $input.item.json;\nconst b = d.brief, loc = d.location;\nconst issues = [];\nconst add = (severity, rule, detail) => { if (!issues.some(i => i.detail === detail)) issues.push({ severity, rule, detail }); };\nconst body = d.body;\nconst plain = body.replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, '$1');\nconst norm = s => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\\s+/g, ' ').trim();\n\n// 1. Outline sections present as H2s\nconst h2s = [...body.matchAll(/^##\\s+(.+)$/gm)].map(m => norm(m[1]));\nfor (const s of b.outline) if (!h2s.includes(norm(s.h2))) add('major', 'missing section', `Outline section \"${s.h2}\" is not an H2 in the draft`);\n\n// 2. Name, address, phone match the Locations tab\nfor (const [k, v] of [['street', loc.street], ['city', loc.city], ['state', loc.state], ['zip', loc.zip], ['phone', loc.phone]]) {\n  if (v && !plain.includes(v)) add('major', 'address or phone not shown', `${k} \"${v}\" from the Locations tab does not appear in the draft`);\n}\nconst streetRe = /\\b\\d{2,6}\\s+(?:[NSEW]\\.?\\s+)?(?:[A-Z][a-z]+\\s+){1,3}(?:St|Street|Rd|Road|Dr|Drive|Ave|Avenue|Blvd|Boulevard|Pkwy|Parkway|Ln|Lane|Way|Ct|Hwy)\\b\\.?/g;\nfor (const m of plain.matchAll(streetRe)) if (!loc.street.startsWith(m[0].replace(/\\.$/, ''))) add('blocking', 'wrong address', `Street address \"${m[0]}\" is not this location's address (${loc.street})`);\nfor (const m of plain.matchAll(/\\(?\\b\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}\\b/g)) {\n  if (m[0].replace(/\\D/g, '') !== loc.phone.replace(/\\D/g, '')) add('blocking', 'wrong phone', `Phone \"${m[0]}\" is not this location's phone (${loc.phone})`);\n}\nfor (const city of d.all_cities) if (city !== loc.city && new RegExp(`\\\\b${city}\\\\b`).test(plain)) add('blocking', 'other location named', `Mentions ${city}, another location's city`);\n\n// 3. Unit sizes must be ones this location has\nconst sizes = loc.unit_sizes.split(',').map(s => s.trim().replace(/\\s/g, ''));\nfor (const m of plain.matchAll(/\\b(\\d{1,2})\\s?[x×]\\s?(\\d{1,2})\\b/g)) {\n  const s = `${m[1]}x${m[2]}`;\n  if (!sizes.includes(s)) add('blocking', 'unit size not offered', `Mentions a ${s} unit; this location lists ${sizes.join(', ')}`);\n}\n\n// 4. No prices or promotions (title and meta included)\nconst promoRe = /\\$\\s?\\d[\\d,.]*|\\b\\d+\\s?% off\\b|\\bfree (first )?month\\b|\\bfirst month (free|for)\\b|\\bspecials?\\b|\\bdiscounts?\\b|\\bpromo(tion)?s?\\b|\\bcoupons?\\b|\\bcheap(est)?\\b|\\bbest prices?\\b/gi;\nconst promoHits = [...new Set([...`${d.title}\\n${d.meta_description}\\n${plain}`.matchAll(promoRe)].map(m => m[0]))];\nif (promoHits.length) add('blocking', 'price or promotion', `Price or promotion wording: ${promoHits.map(h => `\"${h}\"`).join(', ')}`);\n\n// 5. Title and meta length\nif (d.title.length < 30 || d.title.length > 60) add('major', 'title length', `Title is ${d.title.length} characters (needs 30 to 60)`);\nif (d.meta_description.length < 120 || d.meta_description.length > 160) add('major', 'meta length', `Meta description is ${d.meta_description.length} characters (needs 120 to 160)`);\n\n// 6. Links: made-up site pages must be on the allowed list; anything else must answer\nconst allowed = Object.values(b.allowed_links || {});\nconst links = [...new Set([...body.matchAll(/\\]\\((https?:\\/\\/[^)\\s]+)\\)/g), ...plain.matchAll(/(?<!\\()https?:\\/\\/[^\\s)]+/g)].map(m => m[1] || m[0]))];\nlet linksChecked = 0;\nfor (const url of links) {\n  if (/^https?:\\/\\/(www\\.)?example\\.com(\\/|$)/i.test(url)) { // URL() isn't available in n8n's Code sandbox\n    if (!allowed.includes(url)) add('major', 'link not allowed', `${url} is not on the brief's allowed link list`);\n    continue;\n  }\n  linksChecked++;\n  try {\n    const r = await this.helpers.httpRequest({ method: 'GET', url, returnFullResponse: true, ignoreHttpStatusErrors: true, timeout: 8000 });\n    if (r.statusCode >= 400) add('major', 'dead link', `${url} answered ${r.statusCode}`);\n  } catch (e) { add('major', 'dead link', `${url} did not answer (${String(e.message).slice(0, 80)})`); }\n}\n\n// 7. Similarity to other locations' drafts (word 5-gram overlap, city names removed)\nconst strip = (t) => { let s = norm(t); for (const c of d.all_cities) s = s.split(norm(c)).join(' '); return s.split(' ').filter(Boolean); };\nconst shingles = (w) => { const out = new Set(); for (let i = 0; i + 5 <= w.length; i++) out.add(w.slice(i, i + 5).join(' ')); return out; };\nconst mine = shingles(strip(body));\nlet maxSim = 0, simWith = '';\nfor (const o of d.other_drafts) {\n  const theirs = shingles(strip(o.draft));\n  let inter = 0; for (const s of mine) if (theirs.has(s)) inter++;\n  const sim = inter / (mine.size + theirs.size - inter || 1);\n  if (sim > maxSim) { maxSim = sim; simWith = o.location_id; }\n}\nif (maxSim > 0.3) add('major', 'too similar', `${Math.round(maxSim * 100)}% overlap with the ${simWith} draft (limit 30%)`);\n\n// 8. AI draft label\nif (!body.includes(d.label)) add('blocking', 'AI label missing', `The line \"${d.label}\" is missing`);\n\n// 9. Word count\nconst words = plain.replace(d.label, '').replace(/\\[NEEDS FACT:[^\\]]*\\]/g, '').split(/\\s+/).filter(w => /\\w/.test(w)).length;\nconst wc = b.target_word_count;\nif (words < wc.min || words > wc.max) add('minor', 'length', `${words} words (brief asks for ${wc.min} to ${wc.max})`);\n\n// 10. Missing-fact markers (a reviewer task, not a failure)\nconst needs = [...body.matchAll(/\\[NEEDS FACT:\\s*([^\\]]*)\\]/g)].map(m => m[1].trim());\nif (needs.length) add('info', 'needs fact', `${needs.length} [NEEDS FACT] marker(s): ${[...new Set(needs)].join(', ')}`);\n\nreturn { json: { ...d, issues, word_count: words, needs_fact_count: needs.length, similarity: { max: Math.round(maxSim * 100) / 100, with: simWith },\n  links_found: links.length, links_fetched: linksChecked,\n  claim_request: {\n    model: 'anthropic/claude-haiku-5.5', temperature: 0, max_tokens: 2500, reasoning: { enabled: false }, usage: { include: true },\n    response_format: { type: 'json_schema', json_schema: { name: 'claim_check', strict: true, schema: { type: 'object', additionalProperties: false, required: ['unsupported_claims'], properties: { unsupported_claims: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['quote', 'why', 'supported'], properties: { quote: { type: 'string' }, why: { type: 'string' }, supported: { type: 'boolean' } } } } } } } },\n    messages: [\n      { role: 'system', content: 'You are a fact checker for a self-storage location page. Compare the DRAFT to the SOURCE FACTS. List every factual claim in the draft about this facility (features, services, unit sizes, hours, security, policies, prices, location, nearby places) that the SOURCE FACTS do not support. General advice about storage (for example what climate control protects against) is not a claim about the facility; do not list it. [NEEDS FACT] markers are fine. List ONLY claims that are not supported; never list a claim the facts support. Reply with JSON only, no code fences: {\"unsupported_claims\":[{\"quote\":\"short exact quote from the draft\",\"why\":\"short reason\",\"supported\":false}]} with an empty array if every claim is supported.' },\n      { role: 'user', content: `SOURCE FACTS:\\n${JSON.stringify({ facts: d.facts, allowed_links: b.allowed_links, keyword: b.keyword }, null, 1)}\\n\\nDRAFT:\\nTITLE: ${d.title}\\nMETA: ${d.meta_description}\\n${body}` },\n    ] } } };\n",
+    "mode": "runOnceForEachItem"
+   },
+   "notes": "Why Code: ten rule checks on one draft (sections, address and phone, unit sizes, prices and promotions, title and meta length, links, similarity, AI label, length, missing facts). Link checks and 5-gram similarity need loops no native node expresses.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000011",
+   "name": "AI claim check",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2940,
+    340
+   ],
+   "notes": "Why HTTP: one Claude Haiku 5.5 call through OpenRouter that lists claims not traceable to the brief. If it fails, the draft still goes to the queue with an 'AI check failed' issue.",
+   "parameters": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.claim_request) }}",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "YOUR-OPENROUTER-CREDENTIAL-ID",
+     "name": "OpenRouter Bearer"
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000012",
+   "name": "Score and build row",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3164,
+    340
+   ],
+   "parameters": {
+    "jsCode": "const d = $('Audit rules').item.json;\nconst res = $input.item.json;\nconst issues = [...d.issues];\nlet claims = [];\nlet claimCost = 0;\nif (res.error || !res.choices) {\n  issues.push({ severity: 'major', rule: 'AI check failed', detail: 'The AI claim check did not answer; review every claim by hand' });\n} else {\n  claimCost = Number(res.usage?.cost || 0);\n  try {\n    // Take the last JSON object in the reply (a model sometimes corrects itself after a first answer).\n    const txt = res.choices[0].message.content;\n    const blocks = txt.match(/\\{\"unsupported_claims\"[\\s\\S]*?\\]\\s*\\}/g) || [txt];\n    claims = (JSON.parse(blocks[blocks.length - 1]).unsupported_claims || []).filter(c => c.supported !== true);\n  } catch (e) {\n    issues.push({ severity: 'major', rule: 'AI check failed', detail: 'The AI claim check reply was not valid JSON; review every claim by hand' });\n  }\n}\nconst W = { blocking: 25, major: 10, minor: 3, info: 0 };\nlet score = 100 - issues.reduce((s, i) => s + W[i.severity], 0) - Math.min(claims.length * 5, 20);\nscore = Math.max(0, score);\nconst blocking = issues.filter(i => i.severity === 'blocking').length;\nconst order = ['blocking', 'major', 'minor', 'info'];\nconst issueText = issues.sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity))\n  .map(i => `${i.severity.toUpperCase()}: ${i.detail}`).join('\\n') || 'none';\nconst claimText = claims.map(c => `\"${c.quote}\": ${c.why}`).join('\\n') || 'none';\nconst cost = Math.round((d.draft_cost + claimCost) * 1e6) / 1e6;\nconst draftId = `DR-${d.brief.location_id}-${d.run_id}-r${d.brief_row}`;\nconst row = [draftId, $now.toISO(), d.brief.brief_id, d.brief.location_id, d.brief.keyword, 'AI draft, needs review', score, blocking,\n  issues.filter(i => i.severity !== 'info').length, issueText, claimText, d.needs_fact_count, d.title, d.meta_description, d.word_count,\n  '', '', `${d.draft_model} + anthropic/claude-haiku-5.5 (claim check)`, cost, d.run_id, `TITLE: ${d.title}\\nMETA: ${d.meta_description}\\n\\n${d.body}`];\nreturn { json: { draft_id: draftId, brief_id: d.brief.brief_id, brief_row: d.brief_row, run_id: d.run_id, started_at: d.started_at,\n  briefs_found: d.briefs_found, score, blocking, issues, unsupported_claims: claims, cost, draft_cost: d.draft_cost, claim_cost: claimCost,\n  planted_bad_draft: d.planted_bad_draft, row } };\n",
+    "mode": "runOnceForEachItem"
+   },
+   "notes": "Why Code: reads the AI check's JSON, scores the draft (weights in the Overview), and builds the Review Queue row.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000013",
+   "name": "Add to review queue",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3560,
+    260
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values/'Review Queue'!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {},
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ values: [$json.row] }) }}"
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets."
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000014",
+   "name": "Mark drafted",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3784,
+    260
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values:batchUpdate",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {},
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ valueInputOption: 'RAW', data: [{ range: 'Briefs!F' + $('Score and build row').item.json.brief_row, values: [['drafted']] }, { range: 'Briefs!J' + $('Score and build row').item.json.brief_row, values: [['Draft ' + $('Score and build row').item.json.draft_id + ' in Review Queue, score ' + $('Score and build row').item.json.score]] }] }) }}"
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets.",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000015",
+   "name": "Summarize run",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4008,
+    260
+   ],
+   "parameters": {
+    "jsCode": "const items = $('Score and build row').all().map(i => i.json);\nconst total = Math.round(items.reduce((s, i) => s + i.cost, 0) * 1e6) / 1e6;\nconst f = items[0];\nconst note = items.map(i => `${i.draft_id}: score ${i.score}, ${i.blocking} blocking${i.planted_bad_draft ? ' (planted bad draft test)' : ''}`).join('; ');\nreturn [{ json: { row: [f.run_id, f.started_at, $now.toISO(), f.briefs_found, items.length, f.briefs_found - items.length, total, note] } }];\n"
+   },
+   "notes": "Why Code: Summarize considered; one short step builds the Run Log row (count, total cost, one note per draft) in the column order the sheet needs.",
+   "notesInFlow": false
+  },
+  {
+   "id": "9d4e0000-0000-4000-8000-000000000016",
+   "name": "Write run log",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    4232,
+    260
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values/'Run Log'!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "options": {},
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ values: [$json.row] }) }}"
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   },
+   "notes": "Why HTTP: Google Sheets node considered. Its credential (Google Sheets account) needs reconnecting, so this calls the Sheets API with the Drive credential, whose drive scope covers Sheets."
+  },
+  {
+   "id": "a89234f9-e2c6-4b97-a2db-403049705879",
+   "name": "Note 1 - Pick up",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "width": 932,
+    "height": 440,
+    "color": 2,
+    "content": "## Pick up approved briefs\nEvery 15 minutes when switched on (off by default; use Execute workflow). Reads all tabs once and takes up to 3 briefs with status `approved`. Each is set to `drafting` with the run ID before any AI call, so a brief can't be drafted twice. No approved briefs: the run stops here and costs nothing."
+   }
+  },
+  {
+   "id": "1894ef71-f1dd-4332-b361-1e5183c866ce",
+   "name": "Note 2 - Prompt",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1000,
+    0
+   ],
+   "parameters": {
+    "width": 560,
+    "height": 440,
+    "color": 4,
+    "content": "## Build the prompt and choose the path\nBuilds the drafting prompt from the brief and the Locations tab only. A brief with test_mode `bad_draft` skips the AI and goes to the planted test draft below."
+   }
+  },
+  {
+   "id": "f1f4913e-9749-44a0-b10f-e7522b259711",
+   "name": "Note 3 - Draft",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1620,
+    0
+   ],
+   "parameters": {
+    "width": 560,
+    "height": 440,
+    "color": 6,
+    "content": "## Draft with Claude\nClaude Sonnet 5.5 through OpenRouter (reasoning low). Uses only the sheet's facts, no prices or promotions, `[NEEDS FACT]` for gaps, and starts with the AI draft label. Retries once; test_mode `fail` sends a fake model name to prove the alert."
+   }
+  },
+  {
+   "id": "0b340fff-9879-4e54-af9a-38d927bf17c1",
+   "name": "Note 4 - Test draft",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1620,
+    500
+   ],
+   "parameters": {
+    "width": 560,
+    "height": 440,
+    "color": 1,
+    "content": "## Planted bad draft (test only)\nTEST ONLY. Copies another location's draft and plants known problems (wrong address and phone, a fake promotion, a missing section and AI label, a dead link, an unapproved link) so the audit can be proven."
+   }
+  },
+  {
+   "id": "04a88068-79ca-4029-9f24-af2f302bf685",
+   "name": "Note 5 - Rule checks",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    2240,
+    0
+   ],
+   "parameters": {
+    "width": 560,
+    "height": 520,
+    "color": 4,
+    "content": "## Rule checks\nTen plain checks: sections, address and phone match the sheet, no other address, phone or city, unit sizes offered, no prices or promotions, title and meta length, links allowed or live, overlap under 30%, AI label, length. Missing facts are counted."
+   }
+  },
+  {
+   "id": "8b4c6e3d-8274-4d75-8c1b-e4910961a398",
+   "name": "Note 6 - AI check and score",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    2860,
+    0
+   ],
+   "parameters": {
+    "width": 560,
+    "height": 520,
+    "color": 6,
+    "content": "## AI claim check and score\nClaude Haiku 5.5 lists claims it can't trace to the facts (structured output). Score: 100 minus 25 per blocking, 10 per major, 3 per minor, 5 per AI flag (max 20). Blocking: wrong address, phone or city, invented unit size, price or promotion, missing AI label."
+   }
+  },
+  {
+   "id": "f2de4528-0837-4204-9570-3aedeb8108ad",
+   "name": "Note 7 - Queue and log",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    3480,
+    0
+   ],
+   "parameters": {
+    "width": 932,
+    "height": 440,
+    "color": 5,
+    "content": "## Review queue and run log\nAdds the draft to the Review Queue as \"AI draft, needs review\", marks the brief `drafted`, and writes one Run Log row with the run's real cost. A person sets Approved, ready or Changes requested. Nothing publishes."
+   }
+  },
+  {
+   "id": "bfc57dc8-58bc-4ce7-9228-7f358e1d9d9a",
+   "name": "Overview",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -1080
+   ],
+   "parameters": {
+    "width": 1500,
+    "height": 1000,
+    "color": 1,
+    "content": "# Harborline demo: Content Pipeline (SAMPLE DATA)\nStages 3 to 5 of an AI content pipeline for self-storage location pages: drafts each approved brief, audits it, and puts it in a review queue for a person. Starts on a 15-minute schedule when switched on (it is off by default) or with Execute workflow. Portfolio demo on a made-up brand; **nothing ever publishes.**\n\n**Limits:** up to 3 briefs per run; similarity is checked only against drafts already in the queue; site links are checked against an allowed list because the demo site doesn't exist.\n\n### How it works\n1. **Pick up** approved briefs from the Briefs tab and lock them as `drafting`.\n2. **Prompt:** build the prompt from the brief and the Locations tab (or take the planted test path).\n3. **Draft** with Claude Sonnet 5.5 through OpenRouter.\n4. **Rule checks:** ten plain checks on the draft.\n5. **AI claim check and score:** Claude Haiku 5.5 flags untraceable claims; the draft gets a score and blocking count.\n6. **Queue and log:** draft to the Review Queue, brief marked `drafted`, one Run Log row with the run's cost.\n\n### Systems and access\n- **Google Sheet** `Harborline demo: content pipeline (SAMPLE DATA)`: Sheets API through the `Google Drive account` credential (the n8n Sheets credential needs reconnecting).\n- **OpenRouter:** `OpenRouter Bearer` credential. Each call's cost comes from OpenRouter's reply.\n\n### If it fails\nErrors go to `Harborline demo: Error Alert (SAMPLE DATA)`, which sends an alert email and marks the brief `failed` (production runs only, not manual ones). Most likely failure: OpenRouter refusing or timing out on the draft. Sheet reads and status updates retry 3 times; the two appends don't retry. Re-running is safe: only `approved` briefs are picked up, so set a failed brief back to `approved` to retry it.\n\n### Changes\n- 2026-12-04: Canvas grouped into stage notes.\n- 2026-12-04: Draft IDs include the brief's row number (two drafts in one run for the same location had the same ID).\n- 2026-12-04: Built."
+   }
+  }
+ ],
+ "connections": {
+  "Every 15 minutes": {
+   "main": [
+    [
+     {
+      "node": "Read sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read sheet": {
+   "main": [
+    [
+     {
+      "node": "Pick approved briefs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pick approved briefs": {
+   "main": [
+    [
+     {
+      "node": "Mark drafting",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark drafting": {
+   "main": [
+    [
+     {
+      "node": "Build draft request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build draft request": {
+   "main": [
+    [
+     {
+      "node": "Planted bad draft test?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Planted bad draft test?": {
+   "main": [
+    [
+     {
+      "node": "Plant bad draft (test only)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Draft with Claude",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Draft with Claude": {
+   "main": [
+    [
+     {
+      "node": "Read draft",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read draft": {
+   "main": [
+    [
+     {
+      "node": "Audit rules",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plant bad draft (test only)": {
+   "main": [
+    [
+     {
+      "node": "Audit rules",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Audit rules": {
+   "main": [
+    [
+     {
+      "node": "AI claim check",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI claim check": {
+   "main": [
+    [
+     {
+      "node": "Score and build row",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Score and build row": {
+   "main": [
+    [
+     {
+      "node": "Add to review queue",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Add to review queue": {
+   "main": [
+    [
+     {
+      "node": "Mark drafted",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark drafted": {
+   "main": [
+    [
+     {
+      "node": "Summarize run",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Summarize run": {
+   "main": [
+    [
+     {
+      "node": "Write run log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Los_Angeles",
+  "availableInMCP": true,
+  "errorWorkflow": "YOUR-ERROR-ALERT-WORKFLOW-ID"
+ }
+}

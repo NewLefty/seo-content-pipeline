@@ -1,0 +1,37 @@
+{
+  "keyword": "boat and RV storage",
+  "search_intent": {
+    "type": "Local, ready to rent",
+    "summary": "RV and boat owners near Mesa looking for a place to park a large vehicle. Most top results are single facilities (not directories), and they lead with covered vs uncovered parking, length limits, access hours, security and easy freeway access."
+  },
+  "title_suggestion": "Boat and RV Storage in Mesa, AZ | Harborline Mesa East",
+  "meta_description_suggestion": "Covered and uncovered boat and RV parking at Harborline Mesa East, with wide drive aisles, an RV dump station and keypad gate entry. See hours and directions.",
+  "outline": [
+    {"h2": "Boat and RV Storage at Mesa East", "purpose": "Confirm the searcher is in the right place", "must_cover": ["covered and uncovered spaces for RVs, boats and trailers", "the length limit", "a link to rent online"]},
+    {"h2": "Covered or Uncovered Parking", "purpose": "Help choose, like the top facility pages do", "must_cover": ["what each option is, in general terms", "that both are offered here", "no claims about sun or heat damage numbers"]},
+    {"h2": "Built for Big Vehicles", "purpose": "Cover the features RV owners scan for", "must_cover": ["wide drive aisles for trailers", "RV dump station", "keypad gate entry and gate hours", "24-hour video recording"]},
+    {"h2": "Self Storage Units Too", "purpose": "Capture owners who also need a unit for gear", "must_cover": ["every listed unit size", "climate-controlled interior units and drive-up units", "a link to the size guide"]},
+    {"h2": "Hours, Address and Directions", "purpose": "Give the NAP block and freeway access, which several top results stress", "must_cover": ["full street address and phone", "office hours and gate hours", "nearby landmarks (Loop 202, the airport)"]},
+    {"h2": "Boat and RV Storage FAQ", "purpose": "Answer People Also Ask questions that fit a facility page", "must_cover": ["the questions to answer below, short answers"]}
+  ],
+  "questions_to_answer": [
+    "Can I store my boat in a storage unit, or do I need a parking space?",
+    "How long a vehicle can I park here?",
+    "Where can I find RV storage in Mesa, Arizona?",
+    "What does RV storage cost? (answer: rates change; see current rates online, no figure)"
+  ],
+  "target_word_count": {"min": 600, "max": 900},
+  "content_ideas": [
+    "A 'covered vs uncovered RV parking in the Arizona sun' explainer page that links to this location",
+    "People Also Ask has two cost questions; answer them on the rental page with live rates, not in page copy",
+    "Several top results have an FAQ and a 'conveniently located' section with freeway names; this outline covers both",
+    "Top results list extras (valet, wash, detailing, enclosed units) this location doesn't offer; leave them out rather than imply them"
+  ],
+  "competitor_notes": [
+    "Top 8 results: 6 single-facility pages, one national brand's city listing (Extra Space), one Yelp page. Read for free: 7 of 8 (Yelp answered 403).",
+    "Facility home pages are short, 340 to 900 words; the two listing-style pages run 1,600 to 2,000 words mostly from repeated unit cards and nearby-city lists.",
+    "Common sections: covered/uncovered/enclosed parking, size or length ranges, amenities and security, access hours, location with freeway names, FAQ, contact.",
+    "Several lead with prices in headings ('$16.50', '$85'). Our pages don't state prices.",
+    "Target 600 to 900 words: a bit above the facility home pages so the FAQ and the covered/uncovered choice get real answers."
+  ]
+}

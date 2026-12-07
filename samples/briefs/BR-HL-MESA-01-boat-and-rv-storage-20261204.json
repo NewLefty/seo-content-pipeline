@@ -1,0 +1,236 @@
+{
+  "brief_id": "BR-HL-MESA-01-boat-and-rv-storage-20261204",
+  "created_at": "2026-12-04T22:54:26-08:00",
+  "created_by": "skill: location-page-brief",
+  "sample_data": true,
+  "location_id": "HL-MESA-01",
+  "keyword": "boat and RV storage",
+  "city": "Mesa",
+  "state": "AZ",
+  "search_intent": {
+    "type": "Local, ready to rent",
+    "summary": "RV and boat owners near Mesa looking for a place to park a large vehicle. Most top results are single facilities (not directories), and they lead with covered vs uncovered parking, length limits, access hours, security and easy freeway access."
+  },
+  "title_suggestion": "Boat and RV Storage in Mesa, AZ | Harborline Mesa East",
+  "meta_description_suggestion": "Covered and uncovered boat and RV parking at Harborline Mesa East, with wide drive aisles, an RV dump station and keypad gate entry. See hours and directions.",
+  "outline": [
+    {
+      "h2": "Boat and RV Storage at Mesa East",
+      "purpose": "Confirm the searcher is in the right place",
+      "must_cover": [
+        "covered and uncovered spaces for RVs, boats and trailers",
+        "the length limit",
+        "a link to rent online"
+      ]
+    },
+    {
+      "h2": "Covered or Uncovered Parking",
+      "purpose": "Help choose, like the top facility pages do",
+      "must_cover": [
+        "what each option is, in general terms",
+        "that both are offered here",
+        "no claims about sun or heat damage numbers"
+      ]
+    },
+    {
+      "h2": "Built for Big Vehicles",
+      "purpose": "Cover the features RV owners scan for",
+      "must_cover": [
+        "wide drive aisles for trailers",
+        "RV dump station",
+        "keypad gate entry and gate hours",
+        "24-hour video recording"
+      ]
+    },
+    {
+      "h2": "Self Storage Units Too",
+      "purpose": "Capture owners who also need a unit for gear",
+      "must_cover": [
+        "every listed unit size",
+        "climate-controlled interior units and drive-up units",
+        "a link to the size guide"
+      ]
+    },
+    {
+      "h2": "Hours, Address and Directions",
+      "purpose": "Give the NAP block and freeway access, which several top results stress",
+      "must_cover": [
+        "full street address and phone",
+        "office hours and gate hours",
+        "nearby landmarks (Loop 202, the airport)"
+      ]
+    },
+    {
+      "h2": "Boat and RV Storage FAQ",
+      "purpose": "Answer People Also Ask questions that fit a facility page",
+      "must_cover": [
+        "the questions to answer below, short answers"
+      ]
+    }
+  ],
+  "questions_to_answer": [
+    "Can I store my boat in a storage unit, or do I need a parking space?",
+    "How long a vehicle can I park here?",
+    "Where can I find RV storage in Mesa, Arizona?",
+    "What does RV storage cost? (answer: rates change; see current rates online, no figure)"
+  ],
+  "target_word_count": {
+    "min": 600,
+    "max": 900
+  },
+  "required_facts": {
+    "name": "Harborline Self Storage, Mesa East",
+    "street": "9025 E Saguaro Bend Rd",
+    "city": "Mesa",
+    "state": "AZ",
+    "zip": "85212",
+    "phone": "(480) 555-0167",
+    "office_hours": "Mon to Sat 9am to 6pm; Sun 10am to 4pm",
+    "gate_hours": "Every day 5am to 10pm",
+    "unit_sizes": [
+      "5x10",
+      "10x10",
+      "10x20",
+      "10x30"
+    ],
+    "climate_controlled": true,
+    "features": [
+      "climate-controlled interior units",
+      "drive-up units",
+      "covered RV and boat parking",
+      "uncovered vehicle parking",
+      "dump station for RVs",
+      "wide drive aisles for trailers",
+      "keypad gate entry",
+      "24-hour video recording"
+    ],
+    "vehicle_storage": "covered and uncovered spaces for RVs, boats and trailers up to 45 feet",
+    "nearby_landmarks": [
+      "Loop 202 at Elliot Rd",
+      "Phoenix-Mesa Gateway Airport"
+    ],
+    "page_url": "https://example.com/storage/mesa-az/mesa-east"
+  },
+  "missing_facts": [],
+  "allowed_links": {
+    "location_page": "https://example.com/storage/mesa-az/mesa-east",
+    "size_guide": "https://example.com/storage-unit-size-guide",
+    "rent_online": "https://example.com/rent-online",
+    "all_locations": "https://example.com/locations"
+  },
+  "do_not_say": [
+    "No prices, specials, discounts or move-in deals (rates change daily; point to online rental instead).",
+    "No fact that is not in Required facts. Where one is missing, write [NEEDS FACT: field].",
+    "No competitor names.",
+    "No claims about security beyond the listed features (no 'safest', no 'guaranteed')."
+  ],
+  "content_ideas": [
+    "A 'covered vs uncovered RV parking in the Arizona sun' explainer page that links to this location",
+    "People Also Ask has two cost questions; answer them on the rental page with live rates, not in page copy",
+    "Several top results have an FAQ and a 'conveniently located' section with freeway names; this outline covers both",
+    "Top results list extras (valet, wash, detailing, enclosed units) this location doesn't offer; leave them out rather than imply them"
+  ],
+  "competitor_notes": [
+    "Top 8 results: 6 single-facility pages, one national brand's city listing (Extra Space), one Yelp page. Read for free: 7 of 8 (Yelp answered 403).",
+    "Facility home pages are short, 340 to 900 words; the two listing-style pages run 1,600 to 2,000 words mostly from repeated unit cards and nearby-city lists.",
+    "Common sections: covered/uncovered/enclosed parking, size or length ranges, amenities and security, access hours, location with freeway names, FAQ, contact.",
+    "Several lead with prices in headings ('$16.50', '$85'). Our pages don't state prices.",
+    "Target 600 to 900 words: a bit above the facility home pages so the FAQ and the covered/uncovered choice get real answers."
+  ],
+  "gaps_vs_existing_page": [],
+  "serp_summary": {
+    "query": "boat and RV storage Mesa AZ",
+    "searched_at": "2026-12-04",
+    "top_results": [
+      {
+        "position": 1,
+        "title": "RV & Boat Storage in Mesa, AZ (from $33)",
+        "url": "https://www.extraspace.com/storage/facilities/us/arizona/mesa/id/rv-boat-storage/"
+      },
+      {
+        "position": 2,
+        "title": "Storage Facility in Mesa AZ | Mesa RV-Boat & Self Storage",
+        "url": "https://www.mesarv-boatandselfstorageonpowerroad.com/"
+      },
+      {
+        "position": 3,
+        "title": "Happy Wife RV, Boat & Trailer Storage : Home",
+        "url": "https://www.happywifestorage.com/"
+      },
+      {
+        "position": 4,
+        "title": "202 RV Valet Storage | Enclosed RV & Boat Storage in Mesa, AZ",
+        "url": "https://www.202rvstorage.com/"
+      },
+      {
+        "position": 5,
+        "title": "Mesa RV, Boat & Self Storage on Power Road",
+        "url": "https://m.yelp.com/biz/mesa-rv-boat-and-self-storage-mesa"
+      },
+      {
+        "position": 6,
+        "title": "Mesa RV Storage: Safe Storage for RVs, Trailers, and More.",
+        "url": "https://www.safervstorage.com/"
+      },
+      {
+        "position": 7,
+        "title": "RV & Boat Storage in Mesa, AZ at 1921 West 1st Avenue",
+        "url": "https://www.recnationstorage.com/storage-facility/az/mesa/1921-west-1st-avenue/"
+      },
+      {
+        "position": 8,
+        "title": "TreeLine Boat & RV Storage",
+        "url": "https://www.treelinestorage.com/"
+      }
+    ],
+    "people_also_ask": [
+      "What is the average cost of storing an RV?",
+      "What is the cheapest way to store a boat?",
+      "Where can I find RV storage facilities in Mesa, Arizona?",
+      "Can I store my boat in a storage unit?"
+    ]
+  },
+  "sources_read": [
+    {
+      "url": "https://www.extraspace.com/storage/facilities/us/arizona/mesa/id/rv-boat-storage/",
+      "status": "ok",
+      "word_count": 1620
+    },
+    {
+      "url": "https://www.mesarv-boatandselfstorageonpowerroad.com/",
+      "status": "ok",
+      "word_count": 390
+    },
+    {
+      "url": "https://www.happywifestorage.com/",
+      "status": "ok",
+      "word_count": 457
+    },
+    {
+      "url": "https://www.202rvstorage.com/",
+      "status": "ok",
+      "word_count": 897
+    },
+    {
+      "url": "https://m.yelp.com/biz/mesa-rv-boat-and-self-storage-mesa",
+      "status": "blocked",
+      "word_count": null
+    },
+    {
+      "url": "https://www.safervstorage.com/",
+      "status": "ok",
+      "word_count": 623
+    },
+    {
+      "url": "https://www.recnationstorage.com/storage-facility/az/mesa/1921-west-1st-avenue/",
+      "status": "ok",
+      "word_count": 2005
+    },
+    {
+      "url": "https://www.treelinestorage.com/",
+      "status": "ok",
+      "word_count": 344
+    }
+  ],
+  "test_mode": ""
+}

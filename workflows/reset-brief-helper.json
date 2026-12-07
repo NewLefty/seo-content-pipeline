@@ -1,0 +1,74 @@
+{
+ "name": "Harborline demo: Reset brief to approved (test helper)",
+ "nodes": [
+  {
+   "id": "ae5f0000-0000-4000-8000-000000000001",
+   "name": "Reset request",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "ae5f0000-0000-4000-8000-0000000000aa",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "harborline-reset-brief",
+    "authentication": "headerAuth",
+    "responseMode": "lastNode",
+    "options": {}
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "YOUR-INTAKE-LOCK-CREDENTIAL-ID",
+     "name": "Harborline demo: intake webhook lock (no one holds this key)"
+    }
+   },
+   "notes": "Locked; run through n8n's MCP server with body {row: <Briefs row number>}."
+  },
+  {
+   "id": "ae5f0000-0000-4000-8000-000000000002",
+   "name": "Set status approved",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    300
+   ],
+   "notes": "Why HTTP: Google Sheets node considered. Its credential needs reconnecting, so this calls the Sheets API with the Drive credential.",
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets/YOUR-GOOGLE-SHEET-ID/values:batchUpdate",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ valueInputOption: 'RAW', data: [{ range: 'Briefs!F' + Number($json.body.row), values: [['approved']] }, { range: 'Briefs!H' + Number($json.body.row) + ':J' + Number($json.body.row), values: [[$json.body.test_mode ?? '', '', 'reset to approved for a retry ' + $now.toISO()]] }] }) }}",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Reset request": {
+   "main": [
+    [
+     {
+      "node": "Set status approved",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Los_Angeles"
+ }
+}

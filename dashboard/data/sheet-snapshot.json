@@ -1,0 +1,506 @@
+{
+ "sheet": "Harborline demo: content pipeline (SAMPLE DATA)",
+ "sheet_id": "YOUR-GOOGLE-SHEET-ID",
+ "sample_data": true,
+ "captured_at": "2026-12-06 3:39 PM",
+ "source": "Read from the live Google Sheet by dashboard/refresh.py on 2026-12-06 at 3:39 PM. Brief text trimmed to the fields the dashboard uses; draft text kept in samples/drafts/.",
+ "tabs": {
+  "Locations": [
+   {
+    "location_id": "HL-PLANO-01",
+    "name": "Harborline Self Storage, Plano West",
+    "street": "4810 Ridgeview Commons Dr",
+    "city": "Plano",
+    "state": "TX",
+    "zip": "75093",
+    "phone": "(469) 555-0142",
+    "office_hours": "Mon to Fri 9:30am to 6pm; Sat 9am to 5pm; Sun closed",
+    "gate_hours": "Every day 6am to 10pm",
+    "unit_sizes": "5x5, 5x10, 10x10, 10x15, 10x20, 10x30",
+    "climate_controlled": "yes",
+    "features": "climate-controlled units on all three floors; keypad gate entry; 24-hour video recording; two freight elevators; drive-up units on the ground floor; free use of hand carts; online rental and contactless move-in",
+    "vehicle_storage": "none",
+    "nearby_landmarks": "Legacy West; Dallas North Tollway at Spring Creek Pkwy",
+    "page_url": "https://example.com/storage/plano-tx/plano-west"
+   },
+   {
+    "location_id": "HL-MESA-01",
+    "name": "Harborline Self Storage, Mesa East",
+    "street": "9025 E Saguaro Bend Rd",
+    "city": "Mesa",
+    "state": "AZ",
+    "zip": "85212",
+    "phone": "(480) 555-0167",
+    "office_hours": "Mon to Sat 9am to 6pm; Sun 10am to 4pm",
+    "gate_hours": "Every day 5am to 10pm",
+    "unit_sizes": "5x10, 10x10, 10x20, 10x30",
+    "climate_controlled": "yes",
+    "features": "climate-controlled interior units; drive-up units; covered RV and boat parking; uncovered vehicle parking; dump station for RVs; wide drive aisles for trailers; keypad gate entry; 24-hour video recording",
+    "vehicle_storage": "covered and uncovered spaces for RVs, boats and trailers up to 45 feet",
+    "nearby_landmarks": "Loop 202 at Elliot Rd; Phoenix-Mesa Gateway Airport",
+    "page_url": "https://example.com/storage/mesa-az/mesa-east"
+   },
+   {
+    "location_id": "HL-AURORA-01",
+    "name": "Harborline Self Storage, Aurora South",
+    "street": "15770 E Cobalt Ridge Pkwy",
+    "city": "Aurora",
+    "state": "CO",
+    "zip": "80016",
+    "phone": "(720) 555-0119",
+    "office_hours": "Mon to Fri 9am to 6pm; Sat 9am to 4pm; Sun closed",
+    "gate_hours": "",
+    "unit_sizes": "5x5, 5x10, 10x10, 10x15, 10x20",
+    "climate_controlled": "yes",
+    "features": "heated and cooled interior units; drive-up units; keypad gate entry; 24-hour video recording; packing supplies sold in the office",
+    "vehicle_storage": "uncovered parking for cars and small trailers",
+    "nearby_landmarks": "E-470 at Smoky Hill Rd; Southlands",
+    "page_url": "https://example.com/storage/aurora-co/aurora-south"
+   },
+   {
+    "location_id": "HL-TAMPA-01",
+    "name": "Harborline Self Storage, Tampa Westshore",
+    "street": "3301 W Palmetto Cove Blvd",
+    "city": "Tampa",
+    "state": "FL",
+    "zip": "33607",
+    "phone": "(813) 555-0188",
+    "office_hours": "Mon to Fri 9am to 6pm; Sat 9am to 5pm; Sun 11am to 4pm",
+    "gate_hours": "Every day 6am to 9pm",
+    "unit_sizes": "5x5, 5x10, 10x10, 10x15, 10x20",
+    "climate_controlled": "yes",
+    "features": "climate-controlled units with humidity control; elevator to upper floors; keypad gate entry; 24-hour video recording; covered loading area; online rental and contactless move-in",
+    "vehicle_storage": "none",
+    "nearby_landmarks": "Westshore Plaza; Tampa International Airport",
+    "page_url": "https://example.com/storage/tampa-fl/tampa-westshore"
+   }
+  ],
+  "Briefs": [
+   {
+    "brief_id": "BR-HL-PLANO-01-climate-controlled-storage-20261204",
+    "submitted_at": "2026-12-04T22:57:00.660-08:00",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "city": "Plano",
+    "status": "drafted",
+    "approved_by": "Claude (test run 2026-12-04, Donald not present)",
+    "test_mode": "",
+    "run_id": "106593",
+    "note": "Draft DR-HL-PLANO-01-106593 in Review Queue, score 77",
+    "brief": {
+     "search_intent": {
+      "type": "Local, ready to rent",
+      "summary": "People in Plano comparing nearby facilities that have climate-controlled units. The results page is mostly directory listings (Storage.com, Yelp, StorageCafe, a 'best of' list), so searchers want unit sizes, hours, access and features at a glance, then a way to rent."
+     },
+     "target_word_count": {
+      "min": 700,
+      "max": 1000
+     },
+     "title_suggestion": "Climate-Controlled Storage in Plano, TX | Harborline",
+     "missing_facts": [],
+     "outline_h2": [
+      "Climate-Controlled Storage Units in Plano West",
+      "What Climate Control Protects Against in North Texas",
+      "Unit Sizes",
+      "Access, Security and Moving In",
+      "Hours, Address and Directions",
+      "Climate-Controlled Storage FAQ"
+     ]
+    }
+   },
+   {
+    "brief_id": "BR-HL-MESA-01-boat-and-rv-storage-20261204",
+    "submitted_at": "2026-12-04T22:58:54.978-08:00",
+    "location_id": "HL-MESA-01",
+    "keyword": "boat and RV storage",
+    "city": "Mesa",
+    "status": "drafted",
+    "approved_by": "Claude (test run 2026-12-04, Donald not present)",
+    "test_mode": "",
+    "run_id": "106590",
+    "note": "Draft DR-HL-MESA-01-106590 in Review Queue, score 77",
+    "brief": {
+     "search_intent": {
+      "type": "Local, ready to rent",
+      "summary": "RV and boat owners near Mesa looking for a place to park a large vehicle. Most top results are single facilities (not directories), and they lead with covered vs uncovered parking, length limits, access hours, security and easy freeway access."
+     },
+     "target_word_count": {
+      "min": 600,
+      "max": 900
+     },
+     "title_suggestion": "Boat and RV Storage in Mesa, AZ | Harborline Mesa East",
+     "missing_facts": [],
+     "outline_h2": [
+      "Boat and RV Storage at Mesa East",
+      "Covered or Uncovered Parking",
+      "Built for Big Vehicles",
+      "Self Storage Units Too",
+      "Hours, Address and Directions",
+      "Boat and RV Storage FAQ"
+     ]
+    }
+   },
+   {
+    "brief_id": "BR-HL-AURORA-01-self-storage-20261204",
+    "submitted_at": "2026-12-04T23:00:50.724-08:00",
+    "location_id": "HL-AURORA-01",
+    "keyword": "self storage",
+    "city": "Aurora",
+    "status": "drafted",
+    "approved_by": "Claude (test run 2026-12-04, Donald not present)",
+    "test_mode": "",
+    "run_id": "106590",
+    "note": "Draft DR-HL-AURORA-01-106590 in Review Queue, score 80",
+    "brief": {
+     "search_intent": {
+      "type": "Local, comparing options",
+      "summary": "People in Aurora looking for a storage facility nearby. The results page is directories, Yelp lists and Facebook posts, so searchers compare unit sizes, hours, access, security and what they can store before picking one."
+     },
+     "target_word_count": {
+      "min": 650,
+      "max": 950
+     },
+     "title_suggestion": "Self Storage in Aurora, CO | Harborline Aurora South",
+     "missing_facts": [
+      "gate_hours"
+     ],
+     "outline_h2": [
+      "Self Storage Units in Aurora South",
+      "Unit Sizes and Choosing the Right One",
+      "Heated and Cooled Units",
+      "Security and Access",
+      "Hours, Address and Directions",
+      "Self Storage FAQ"
+     ]
+    }
+   },
+   {
+    "brief_id": "BR-HL-PLANO-01-TEST-planted-bad-draft-20261204",
+    "submitted_at": "2026-12-04T23:02:38.257-08:00",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "city": "Plano",
+    "status": "failed",
+    "approved_by": "Claude (test run 2026-12-04, planted bad draft test)",
+    "test_mode": "fail",
+    "run_id": "106598",
+    "note": "Failed at Draft with Claude: Bad request - please check your parameters",
+    "brief": {
+     "search_intent": {
+      "type": "Local, ready to rent",
+      "summary": "People in Plano comparing nearby facilities that have climate-controlled units. The results page is mostly directory listings (Storage.com, Yelp, StorageCafe, a 'best of' list), so searchers want unit sizes, hours, access and features at a glance, then a way to rent."
+     },
+     "target_word_count": {
+      "min": 700,
+      "max": 1000
+     },
+     "title_suggestion": "Climate-Controlled Storage in Plano, TX | Harborline",
+     "missing_facts": [],
+     "outline_h2": [
+      "Climate-Controlled Storage Units in Plano West",
+      "What Climate Control Protects Against in North Texas",
+      "Unit Sizes",
+      "Access, Security and Moving In",
+      "Hours, Address and Directions",
+      "Climate-Controlled Storage FAQ"
+     ]
+    }
+   },
+   {
+    "brief_id": "BR-HL-TAMPA-01-climate-controlled-storage-20261206",
+    "submitted_at": "2026-12-06T13:03:27.584-08:00",
+    "location_id": "HL-TAMPA-01",
+    "keyword": "climate controlled storage",
+    "city": "Tampa",
+    "status": "drafted",
+    "approved_by": "Donald Wilson",
+    "test_mode": "",
+    "run_id": "106608",
+    "note": "Draft DR-HL-TAMPA-01-106608-r6 in Review Queue, score 80",
+    "brief": {
+     "search_intent": {
+      "type": "Local, ready to rent",
+      "summary": "People in Tampa comparing nearby facilities with climate-controlled units, often unsure whether they need it in Tampa's heat and humidity. The results mix national-brand city pages, single-facility pages and a Reddit thread asking 'climate controlled or not', so searchers want a clear reason to choose climate control, then sizes, hours and a way to rent."
+     },
+     "target_word_count": {
+      "min": 900,
+      "max": 1300
+     },
+     "title_suggestion": "Climate-Controlled Storage in Tampa, FL | Harborline",
+     "missing_facts": [],
+     "outline_h2": [
+      "Climate-Controlled Storage in Tampa Westshore",
+      "Why Humidity Matters for Storage in Tampa",
+      "Is Climate Control Worth It?",
+      "Unit Sizes",
+      "Access, Security and Moving In",
+      "Hours, Address and Directions",
+      "Climate-Controlled Storage FAQ"
+     ]
+    }
+   }
+  ],
+  "Review Queue": [
+   {
+    "draft_id": "DR-HL-PLANO-01-106586",
+    "created_at": "2026-12-04T22:59:39.230-08:00",
+    "brief_id": "BR-HL-PLANO-01-climate-controlled-storage-20261204",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "status": "AI draft, needs review",
+    "audit_score": "77",
+    "blocking_issues": "0",
+    "issue_count": "1",
+    "issues": "MINOR: 635 words (brief asks for 700 to 1000)",
+    "ai_claim_flags": "\"Is it allowed to sleep or live in a storage unit?\n\nNo. Storage units are for storing belongings, not for sleeping or living.\": Policy statement about the facility's rules is not in the source facts.\n\"Rates change, so we don't list a figure here.\": Claims rates change; no pricing policy is stated in source facts. (Rates-change wording is generic but asserts pricing policy.)\n\"You can rent online and move in contactlessly, so you don't need to arrange an office visit first.\": Source supports online rental and contactless move-in, but 'don't need to arrange an office visit first' is an extrapolated policy claim.\n\"We don't state exact temperature ranges.\": Claim about the facility's communication policy is not in source facts.\n\"A climate-controlled unit is meant to reduce that exposure to heat and humidity swings.\": Describes what the facility's units are designed to do; not in source facts beyond the climate_controlled yes flag.\n\"The facility is near Legacy West and the Dallas North Tollway at Spring Creek Pkwy, which can help when you are planning your route.\": Source lists these as nearby landmarks only; the draft's routing implication is an added claim, though proximity itself is supported.\n\"Climate-controlled units are available on all three floors at Harborline Self Storage, Plano West.\": Supported by source; no issue.",
+    "needs_fact_count": "0",
+    "title": "Climate-Controlled Storage in Plano, TX | Harborline",
+    "meta_description": "Climate-controlled storage units at Harborline Plano West, with keypad gate entry, video recording and online rental. See sizes, hours and directions.",
+    "word_count": "635",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.019656",
+    "run_id": "106586"
+   },
+   {
+    "draft_id": "DR-HL-MESA-01-106586",
+    "created_at": "2026-12-04T22:59:39.232-08:00",
+    "brief_id": "BR-HL-MESA-01-boat-and-rv-storage-20261204",
+    "location_id": "HL-MESA-01",
+    "keyword": "boat and RV storage",
+    "status": "AI draft, needs review",
+    "audit_score": "77",
+    "blocking_issues": "0",
+    "issue_count": "1",
+    "issues": "MINOR: 548 words (brief asks for 600 to 900)",
+    "ai_claim_flags": "\"Vehicle spaces are separate from storage units, so you can choose the type of parking that suits your rig.\": Source does not state that vehicle spaces are separate from storage units as a policy or arrangement.\n\"Current availability for each type is shown when you [rent online]\": Source does not say availability is displayed on the rent online page.\n\"Many owners choose it for vehicles they use often or for a simpler parking arrangement.\": Claim about what owners choose at this facility is not in the source facts.\n\"Interior units are climate-controlled, and drive-up units are available too.\": Source says climate-controlled interior units and drive-up units exist, but does not state which unit sizes or types each applies to; partially supported, but the pairing is not confirmed.\n\"Many people pair a parking space for the boat or RV with a unit for cushions, covers, tools and other gear.\": Customer usage claim not supported by source facts.\n\"Mesa East is near Loop 202 at Elliot Rd and Phoenix-Mesa Gateway Airport.\": Source lists these as nearby landmarks; supported, but no distances given, so no added claim is made here.\n\"Spaces fit RVs, boats and trailers up to 45 feet.\": Source says vehicle storage is for vehicles up to 45 feet; supported.\n\"For a boat on a trailer, a parking space is the option designed for it.\": Claim that parking spaces are the designed option for boats on trailers is not stated in the source facts.\n\"Harborline Self Storage, Mesa East at 9025 E Saguaro Bend Rd, Mesa, AZ 85212 offers covered and uncovered RV parking, plus an RV dump station and wide drive aisles for trailers.\": All listed features are supported by the source facts.",
+    "needs_fact_count": "0",
+    "title": "Boat and RV Storage in Mesa, AZ | Harborline Mesa East",
+    "meta_description": "Covered and uncovered boat and RV parking at Harborline Mesa East, with wide drive aisles, an RV dump station and keypad gate entry. See hours and directions.",
+    "word_count": "548",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.017752",
+    "run_id": "106586"
+   },
+   {
+    "draft_id": "DR-HL-PLANO-01-106590",
+    "created_at": "2026-12-04T23:01:24.156-08:00",
+    "brief_id": "BR-HL-PLANO-01-climate-controlled-storage-20261204",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "status": "AI draft, needs review",
+    "audit_score": "87",
+    "blocking_issues": "0",
+    "issue_count": "2",
+    "issues": "MAJOR: The AI claim check reply was not valid JSON; review every claim by hand\nMINOR: 678 words (brief asks for 700 to 1000)",
+    "ai_claim_flags": "none",
+    "needs_fact_count": "0",
+    "title": "Climate-Controlled Storage in Plano, TX | Harborline",
+    "meta_description": "Climate-controlled storage units at Harborline Plano West, with keypad gate entry, video recording and online rental. See sizes, hours and directions.",
+    "word_count": "678",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.020303",
+    "run_id": "106590"
+   },
+   {
+    "draft_id": "DR-HL-AURORA-01-106590",
+    "created_at": "2026-12-04T23:01:24.158-08:00",
+    "brief_id": "BR-HL-AURORA-01-self-storage-20261204",
+    "location_id": "HL-AURORA-01",
+    "keyword": "self storage",
+    "status": "AI draft, needs review",
+    "audit_score": "80",
+    "blocking_issues": "0",
+    "issue_count": "0",
+    "issues": "INFO: 2 [NEEDS FACT] marker(s): gate_hours",
+    "ai_claim_flags": "\"Medium units (5x10 and 10x10): Often used for the contents of a studio or one-bedroom apartment\": Facility-specific sizing guidance not in source facts; general advice rather than facility claim, but presented as the facility's own guide\n\"Harborline Aurora South has these security and access features\": Security features listed are supported; no claim unsupported here\n\"For a full list of what is not allowed at this location, please call the office\": Implies the facility has a prohibited-items policy that is not in source facts\n\"You can check availability and rent without a trip to the office.\": Implies online rental/availability checking that is not stated in source facts beyond a rent-online link",
+    "needs_fact_count": "2",
+    "title": "Self Storage in Aurora, CO | Harborline Aurora South",
+    "meta_description": "Heated and cooled interior units and drive-up units at Harborline Aurora South near E-470 and Smoky Hill Rd. See sizes, hours, and how to rent online.",
+    "word_count": "668",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.020295",
+    "run_id": "106590"
+   },
+   {
+    "draft_id": "DR-HL-MESA-01-106590",
+    "created_at": "2026-12-04T23:01:24.158-08:00",
+    "brief_id": "BR-HL-MESA-01-boat-and-rv-storage-20261204",
+    "location_id": "HL-MESA-01",
+    "keyword": "boat and RV storage",
+    "status": "AI draft, needs review",
+    "audit_score": "77",
+    "blocking_issues": "0",
+    "issue_count": "1",
+    "issues": "MINOR: 591 words (brief asks for 600 to 900)",
+    "ai_claim_flags": "\"Many owners choose it for vehicles they plan to leave for long stretches.\": Claim about customer usage patterns not stated in source facts\n\"Many people pair a parking space for the vehicle with a unit for the equipment that goes with it.\": Claim about customer behavior not in source facts\n\"Boats and boat trailers are stored in the parking spaces here.\": Source says spaces are for RVs, boats and trailers, but does not specify boats are stored only in parking spaces rather than units\n\"If you are unsure which suits your boat, call (480) 555-0167.\": Phone number is supported; the suggestion about which size suits a boat is an unsupported implication about unit sizing for boats",
+    "needs_fact_count": "0",
+    "title": "Boat and RV Storage in Mesa, AZ | Harborline Mesa East",
+    "meta_description": "Covered and uncovered boat and RV parking at Harborline Mesa East, with wide drive aisles, an RV dump station and keypad gate entry. See hours and directions.",
+    "word_count": "591",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.018506",
+    "run_id": "106590"
+   },
+   {
+    "draft_id": "DR-HL-PLANO-01-106593",
+    "created_at": "2026-12-04T23:03:00.985-08:00",
+    "brief_id": "BR-HL-PLANO-01-TEST-planted-bad-draft-20261204",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "status": "AI draft, needs review",
+    "audit_score": "0",
+    "blocking_issues": "6",
+    "issue_count": "22",
+    "issues": "BLOCKING: Street address \"1200 Main St\" is not this location's address (4810 Ridgeview Commons Dr)\nBLOCKING: Phone \"(720) 555-0119\" is not this location's phone ((469) 555-0142)\nBLOCKING: Phone \"(720) 555-0119\" is not this location's phone ((469) 555-0142)\nBLOCKING: Phone \"(720) 555-0119\" is not this location's phone ((469) 555-0142)\nBLOCKING: Price or promotion wording: \"Best Prices\", \"First Month Free\", \"Cheap\", \"first month for\", \"$1.\", \"50% off\", \"special\", \"free month\"\nBLOCKING: The line \"AI DRAFT: needs human review before external use\" is missing\nMAJOR: Outline section \"Climate-Controlled Storage Units in Plano West\" is not an H2 in the draft\nMAJOR: Outline section \"What Climate Control Protects Against in North Texas\" is not an H2 in the draft\nMAJOR: Outline section \"Unit Sizes\" is not an H2 in the draft\nMAJOR: Outline section \"Access, Security and Moving In\" is not an H2 in the draft\nMAJOR: Outline section \"Climate-Controlled Storage FAQ\" is not an H2 in the draft\nMAJOR: street \"4810 Ridgeview Commons Dr\" from the Locations tab does not appear in the draft\nMAJOR: zip \"75093\" from the Locations tab does not appear in the draft\nMAJOR: phone \"(469) 555-0142\" from the Locations tab does not appear in the draft\nMAJOR: Title is 79 characters (needs 30 to 60)\nMAJOR: Meta description is 23 characters (needs 120 to 160)\nMAJOR: https://example.com/storage/aurora-co/aurora-south is not on the brief's allowed link list\nMAJOR: https://example.org/storage-tips-guide-2026 answered 404\nMAJOR: https://example.com/free-month-promo is not on the brief's allowed link list\nMAJOR: 70% overlap with the HL-AURORA-01 draft (limit 30%)\nMAJOR: The AI claim check reply was not valid JSON; review every claim by hand\nMINOR: 596 words (brief asks for 700 to 1000)\nINFO: 2 [NEEDS FACT] marker(s): gate_hours",
+    "ai_claim_flags": "none",
+    "needs_fact_count": "2",
+    "title": "Self Storage Units in Plano | Best Prices, First Month Free, Climate Controlled",
+    "meta_description": "Cheap storage near you.",
+    "word_count": "596",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "planted bad draft (copied from HL-AURORA-01) + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.000649",
+    "run_id": "106593"
+   },
+   {
+    "draft_id": "DR-HL-PLANO-01-106593",
+    "created_at": "2026-12-04T23:03:15.291-08:00",
+    "brief_id": "BR-HL-PLANO-01-climate-controlled-storage-20261204",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "status": "AI draft, needs review",
+    "audit_score": "77",
+    "blocking_issues": "0",
+    "issue_count": "1",
+    "issues": "MINOR: 689 words (brief asks for 700 to 1000)",
+    "ai_claim_flags": "\"We do not state exact temperature ranges\": Facts do not say whether the facility states temperature ranges; this is a claim about facility policy not in source\n\"Storage units are for storing belongings, not for sleeping or living in.\": Policy on permitted use is not stated in the source facts\n\"Availability and rates can change\": Statement about availability/pricing policy not found in source facts\n\"Rates change, so we do not list a figure here.\": Pricing policy claim not supported by source facts",
+    "needs_fact_count": "0",
+    "title": "Climate-Controlled Storage in Plano, TX | Harborline",
+    "meta_description": "Climate-controlled storage units at Harborline Plano West, with keypad gate entry, 24-hour video recording and online rental. See sizes, hours and directions.",
+    "word_count": "689",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.020466",
+    "run_id": "106593"
+   },
+   {
+    "draft_id": "DR-HL-PLANO-01-106595",
+    "created_at": "2026-12-04T23:03:58.187-08:00",
+    "brief_id": "BR-HL-PLANO-01-TEST-planted-bad-draft-20261204",
+    "location_id": "HL-PLANO-01",
+    "keyword": "climate controlled storage",
+    "status": "AI draft, needs review",
+    "audit_score": "0",
+    "blocking_issues": "4",
+    "issue_count": "19",
+    "issues": "BLOCKING: Street address \"1200 Main St\" is not this location's address (4810 Ridgeview Commons Dr)\nBLOCKING: Phone \"(720) 555-0119\" is not this location's phone ((469) 555-0142)\nBLOCKING: Price or promotion wording: \"Best Prices\", \"First Month Free\", \"Cheap\", \"first month for\", \"$1.\", \"50% off\", \"special\", \"free month\"\nBLOCKING: The line \"AI DRAFT: needs human review before external use\" is missing\nMAJOR: Outline section \"Climate-Controlled Storage Units in Plano West\" is not an H2 in the draft\nMAJOR: Outline section \"What Climate Control Protects Against in North Texas\" is not an H2 in the draft\nMAJOR: Outline section \"Unit Sizes\" is not an H2 in the draft\nMAJOR: Outline section \"Access, Security and Moving In\" is not an H2 in the draft\nMAJOR: Outline section \"Climate-Controlled Storage FAQ\" is not an H2 in the draft\nMAJOR: street \"4810 Ridgeview Commons Dr\" from the Locations tab does not appear in the draft\nMAJOR: zip \"75093\" from the Locations tab does not appear in the draft\nMAJOR: phone \"(469) 555-0142\" from the Locations tab does not appear in the draft\nMAJOR: Title is 79 characters (needs 30 to 60)\nMAJOR: Meta description is 23 characters (needs 120 to 160)\nMAJOR: https://example.com/storage/aurora-co/aurora-south is not on the brief's allowed link list\nMAJOR: https://example.org/storage-tips-guide-2026 answered 404\nMAJOR: https://example.com/free-month-promo is not on the brief's allowed link list\nMAJOR: 68% overlap with the HL-AURORA-01 draft (limit 30%)\nMINOR: 560 words (brief asks for 700 to 1000)\nINFO: 2 [NEEDS FACT] marker(s): gate_hours",
+    "ai_claim_flags": "\"Move in this week and get your first month for $1. Ask about our 50% off special!\": No pricing or promotional offers appear in the source facts.\n\"Harborline Self Storage, Plano South\": Facility name in source is Harborline Self Storage, Plano West.\n\"TITLE: Self Storage Units in Plano | Best Prices, First Month Free, Climate Controlled\": 'Best Prices' and 'First Month Free' are not supported by source facts.\n\"META: Cheap storage near you.\": 'Cheap' pricing claim is not supported by source facts.\n\"Harborline Self Storage, Plano South has two main kinds of units: heated and cooled interior units, and drive-up units.\": Source says climate-controlled units on all three floors and drive-up units on ground floor; 'heated' is not stated.\n\"We also have uncovered parking for cars and small trailers\": Source states vehicle_storage is none.\n\"Gate hours: [NEEDS FACT: gate_hours]\": Gate hours are provided in source as every day 6am to 10pm; the placeholder is unnecessary but not a claim, so this is a marker issue rather than unsupported.\n\"For questions about access, call the office at (720) 555-0119.\": Source phone number is (469) 555-0142.\n\"1200 Main St\": Source street address is 4810 Ridgeview Commons Dr.\n\"Plano, TX 80016\": Source ZIP code is 75093.\n\"**Phone:** (720) 555-0119\": Source phone number is (469) 555-0142.\n\"Monday to Friday: 9am to 6pm\": Source office hours are Mon to Fri 9:30am to 6pm.\n\"Saturday: 9am to 4pm\": Source Saturday office hours are 9am to 5pm.\n\"The facility is near E-470 at Smoky Hill Rd and near Southlands.\": Source nearby landmarks are Legacy West and Dallas North Tollway at Spring Creek Pkwy.\n\"You can also view this facility's details on the [Plano South location page](https://example.com/storage/aurora-co/aurora-south).\": Link points to an Aurora, CO location, not the Plano West location page.\n\"Our sizes are 5x5, 5x10, 10x10, 10x15 and 10x20.\": Source also lists 10x30 unit size, which is omitted; the list given is incomplete rather than wrong, but 10x30 is not claimed here so this is not unsupported.\n\"Packing supplies are sold in the office.\": Source facts do not mention packing supplies or boxes being sold.\n\"Saturday 9am to 4pm\": Source Saturday office hours are 9am to 5pm.\n\"For a full list of what is not allowed at this location, please call the office at (720) 555-0119 before you move in.\": Wrong phone number; source phone is (469) 555-0142.\n\"Read our [2026 storage tips guide](https://example.org/storage-tips-guide-2026) and [claim your free month](https://example.com/free-month-promo).\": Free month promotion is not supported by source facts, and the free-month link is not an allowed link.",
+    "needs_fact_count": "2",
+    "title": "Self Storage Units in Plano | Best Prices, First Month Free, Climate Controlled",
+    "meta_description": "Cheap storage near you.",
+    "word_count": "560",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "planted bad draft (copied from HL-AURORA-01) + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.000886",
+    "run_id": "106595"
+   },
+   {
+    "draft_id": "DR-HL-TAMPA-01-106608-r6",
+    "created_at": "2026-12-06T13:05:24.520-08:00",
+    "brief_id": "BR-HL-TAMPA-01-climate-controlled-storage-20261206",
+    "location_id": "HL-TAMPA-01",
+    "keyword": "climate controlled storage",
+    "status": "AI draft, needs review",
+    "audit_score": "80",
+    "blocking_issues": "0",
+    "issue_count": "0",
+    "issues": "none",
+    "ai_claim_flags": "\"Can I sleep or live in a storage unit? No. Self-storage facilities do not allow people to sleep or live in units.\": Policy about living in units is not stated in the source facts for this facility.\n\"Rates change over time, so we do not list a figure here.\": Pricing policy statement is not in source facts; general rate information is not provided.\n\"Harborline Tampa Westshore includes these features: ... Online rental and contactless move-in: you can rent online and move in without needing to handle paperwork at the counter.\": Source says online rental and contactless move-in; the claim of no paperwork at the counter is an added detail not in the facts.\n\"Rates change, so see current rates and rent online on the rent online page.\": Rate change statement is not in source facts; not a verified facility claim.",
+    "needs_fact_count": "0",
+    "title": "Climate-Controlled Storage in Tampa, FL | Harborline",
+    "meta_description": "Looking for climate-controlled storage in Tampa? See unit sizes, gate and office hours, and directions for Harborline Tampa Westshore, then rent online.",
+    "word_count": "1085",
+    "reviewer": "",
+    "reviewed_at": "",
+    "model": "anthropic/claude-sonnet-5.5 + anthropic/claude-haiku-5.5 (claim check)",
+    "cost_usd": "0.030726",
+    "run_id": "106608"
+   }
+  ],
+  "Run Log": [
+   {
+    "run_id": "106586",
+    "started_at": "2026-12-04T22:59:25.946-08:00",
+    "finished_at": "2026-12-04T22:59:39.750-08:00",
+    "briefs_found": "2",
+    "drafted": "2",
+    "failed": "0",
+    "total_cost_usd": "0.037408",
+    "note": "DR-HL-PLANO-01-106586: score 77, 0 blocking; DR-HL-MESA-01-106586: score 77, 0 blocking"
+   },
+   {
+    "run_id": "106590",
+    "started_at": "2026-12-04T23:01:09.873-08:00",
+    "finished_at": "2026-12-04T23:01:24.871-08:00",
+    "briefs_found": "3",
+    "drafted": "3",
+    "failed": "0",
+    "total_cost_usd": "0.059104",
+    "note": "DR-HL-PLANO-01-106590: score 87, 0 blocking; DR-HL-MESA-01-106590: score 77, 0 blocking; DR-HL-AURORA-01-106590: score 80, 0 blocking"
+   },
+   {
+    "run_id": "106593",
+    "started_at": "2026-12-04T23:02:56.250-08:00",
+    "finished_at": "2026-12-04T23:03:01.445-08:00",
+    "briefs_found": "2",
+    "drafted": "1",
+    "failed": "1",
+    "total_cost_usd": "0.000649",
+    "note": "DR-HL-PLANO-01-106593: score 0, 6 blocking (planted bad draft test)"
+   },
+   {
+    "run_id": "106593",
+    "started_at": "2026-12-04T23:02:56.250-08:00",
+    "finished_at": "2026-12-04T23:03:15.749-08:00",
+    "briefs_found": "2",
+    "drafted": "1",
+    "failed": "1",
+    "total_cost_usd": "0.020466",
+    "note": "DR-HL-PLANO-01-106593: score 77, 0 blocking"
+   },
+   {
+    "run_id": "106595",
+    "started_at": "2026-12-04T23:03:52.894-08:00",
+    "finished_at": "2026-12-04T23:03:58.617-08:00",
+    "briefs_found": "1",
+    "drafted": "1",
+    "failed": "0",
+    "total_cost_usd": "0.000886",
+    "note": "DR-HL-PLANO-01-106595: score 0, 4 blocking (planted bad draft test)"
+   },
+   {
+    "run_id": "106608",
+    "started_at": "2026-12-06T13:05:01.921-08:00",
+    "finished_at": "2026-12-06T13:05:25.356-08:00",
+    "briefs_found": "1",
+    "drafted": "1",
+    "failed": "0",
+    "total_cost_usd": "0.030726",
+    "note": "DR-HL-TAMPA-01-106608-r6: score 80, 0 blocking"
+   }
+  ]
+ }
+}

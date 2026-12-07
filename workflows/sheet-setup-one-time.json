@@ -1,0 +1,99 @@
+{
+ "name": "Harborline demo: Sheet setup (one-time, SAMPLE DATA)",
+ "nodes": [
+  {
+   "id": "6f1c2a10-0000-4000-8000-000000000001",
+   "name": "Run setup",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "6f1c2a10-0000-4000-8000-000000000002",
+   "name": "Create spreadsheet",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ],
+   "notes": "Why HTTP: the Google Sheets node creates a spreadsheet but can't add tabs, header rows and seed rows in one call.",
+   "parameters": {
+    "method": "POST",
+    "url": "https://sheets.googleapis.com/v4/spreadsheets",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\"properties\": {\"title\": \"Harborline demo: content pipeline (SAMPLE DATA)\", \"timeZone\": \"America/Los_Angeles\"}, \"sheets\": [{\"properties\": {\"sheetId\": 0, \"title\": \"About\", \"gridProperties\": {\"rowCount\": 20, \"columnCount\": 2}}, \"data\": [{\"startRow\": 0, \"startColumn\": 0, \"rowData\": [{\"values\": [{\"userEnteredValue\": {\"stringValue\": \"SAMPLE DATA: Harborline Self Storage is a made-up brand for a portfolio demo. All locations, addresses and phone numbers are invented.\"}}]}, {\"values\": [{\"userEnteredValue\": {\"stringValue\": \"Locations: the facts drafts may use. Briefs: approved briefs from the Claude Code skill. Review Queue: AI drafts waiting for a person. Run Log: one row per production run.\"}}]}, {\"values\": [{\"userEnteredValue\": {\"stringValue\": \"Review Queue status: a reviewer changes 'AI draft, needs review' to 'Approved, ready' or 'Changes requested'. Approval only marks a draft ready. Nothing publishes from this sheet.\"}}]}]}]}, {\"properties\": {\"sheetId\": 1, \"title\": \"Locations\", \"gridProperties\": {\"frozenRowCount\": 1, \"rowCount\": 500, \"columnCount\": 15}}, \"data\": [{\"startRow\": 0, \"startColumn\": 0, \"rowData\": [{\"values\": [{\"userEnteredValue\": {\"stringValue\": \"location_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"name\"}}, {\"userEnteredValue\": {\"stringValue\": \"street\"}}, {\"userEnteredValue\": {\"stringValue\": \"city\"}}, {\"userEnteredValue\": {\"stringValue\": \"state\"}}, {\"userEnteredValue\": {\"stringValue\": \"zip\"}}, {\"userEnteredValue\": {\"stringValue\": \"phone\"}}, {\"userEnteredValue\": {\"stringValue\": \"office_hours\"}}, {\"userEnteredValue\": {\"stringValue\": \"gate_hours\"}}, {\"userEnteredValue\": {\"stringValue\": \"unit_sizes\"}}, {\"userEnteredValue\": {\"stringValue\": \"climate_controlled\"}}, {\"userEnteredValue\": {\"stringValue\": \"features\"}}, {\"userEnteredValue\": {\"stringValue\": \"vehicle_storage\"}}, {\"userEnteredValue\": {\"stringValue\": \"nearby_landmarks\"}}, {\"userEnteredValue\": {\"stringValue\": \"page_url\"}}]}, {\"values\": [{\"userEnteredValue\": {\"stringValue\": \"HL-PLANO-01\"}}, {\"userEnteredValue\": {\"stringValue\": \"Harborline Self Storage, Plano West\"}}, {\"userEnteredValue\": {\"stringValue\": \"4810 Ridgeview Commons Dr\"}}, {\"userEnteredValue\": {\"stringValue\": \"Plano\"}}, {\"userEnteredValue\": {\"stringValue\": \"TX\"}}, {\"userEnteredValue\": {\"stringValue\": \"75093\"}}, {\"userEnteredValue\": {\"stringValue\": \"(469) 555-0142\"}}, {\"userEnteredValue\": {\"stringValue\": \"Mon to Fri 9:30am to 6pm; Sat 9am to 5pm; Sun closed\"}}, {\"userEnteredValue\": {\"stringValue\": \"Every day 6am to 10pm\"}}, {\"userEnteredValue\": {\"stringValue\": \"5x5, 5x10, 10x10, 10x15, 10x20, 10x30\"}}, {\"userEnteredValue\": {\"stringValue\": \"yes\"}}, {\"userEnteredValue\": {\"stringValue\": \"climate-controlled units on all three floors; keypad gate entry; 24-hour video recording; two freight elevators; drive-up units on the ground floor; free use of hand carts; online rental and contactless move-in\"}}, {\"userEnteredValue\": {\"stringValue\": \"none\"}}, {\"userEnteredValue\": {\"stringValue\": \"Legacy West; Dallas North Tollway at Spring Creek Pkwy\"}}, {\"userEnteredValue\": {\"stringValue\": \"https://example.com/storage/plano-tx/plano-west\"}}]}, {\"values\": [{\"userEnteredValue\": {\"stringValue\": \"HL-MESA-01\"}}, {\"userEnteredValue\": {\"stringValue\": \"Harborline Self Storage, Mesa East\"}}, {\"userEnteredValue\": {\"stringValue\": \"9025 E Saguaro Bend Rd\"}}, {\"userEnteredValue\": {\"stringValue\": \"Mesa\"}}, {\"userEnteredValue\": {\"stringValue\": \"AZ\"}}, {\"userEnteredValue\": {\"stringValue\": \"85212\"}}, {\"userEnteredValue\": {\"stringValue\": \"(480) 555-0167\"}}, {\"userEnteredValue\": {\"stringValue\": \"Mon to Sat 9am to 6pm; Sun 10am to 4pm\"}}, {\"userEnteredValue\": {\"stringValue\": \"Every day 5am to 10pm\"}}, {\"userEnteredValue\": {\"stringValue\": \"5x10, 10x10, 10x20, 10x30\"}}, {\"userEnteredValue\": {\"stringValue\": \"yes\"}}, {\"userEnteredValue\": {\"stringValue\": \"climate-controlled interior units; drive-up units; covered RV and boat parking; uncovered vehicle parking; dump station for RVs; wide drive aisles for trailers; keypad gate entry; 24-hour video recording\"}}, {\"userEnteredValue\": {\"stringValue\": \"covered and uncovered spaces for RVs, boats and trailers up to 45 feet\"}}, {\"userEnteredValue\": {\"stringValue\": \"Loop 202 at Elliot Rd; Phoenix-Mesa Gateway Airport\"}}, {\"userEnteredValue\": {\"stringValue\": \"https://example.com/storage/mesa-az/mesa-east\"}}]}, {\"values\": [{\"userEnteredValue\": {\"stringValue\": \"HL-AURORA-01\"}}, {\"userEnteredValue\": {\"stringValue\": \"Harborline Self Storage, Aurora South\"}}, {\"userEnteredValue\": {\"stringValue\": \"15770 E Cobalt Ridge Pkwy\"}}, {\"userEnteredValue\": {\"stringValue\": \"Aurora\"}}, {\"userEnteredValue\": {\"stringValue\": \"CO\"}}, {\"userEnteredValue\": {\"stringValue\": \"80016\"}}, {\"userEnteredValue\": {\"stringValue\": \"(720) 555-0119\"}}, {\"userEnteredValue\": {\"stringValue\": \"Mon to Fri 9am to 6pm; Sat 9am to 4pm; Sun closed\"}}, {\"userEnteredValue\": {\"stringValue\": \"\"}}, {\"userEnteredValue\": {\"stringValue\": \"5x5, 5x10, 10x10, 10x15, 10x20\"}}, {\"userEnteredValue\": {\"stringValue\": \"yes\"}}, {\"userEnteredValue\": {\"stringValue\": \"heated and cooled interior units; drive-up units; keypad gate entry; 24-hour video recording; packing supplies sold in the office\"}}, {\"userEnteredValue\": {\"stringValue\": \"uncovered parking for cars and small trailers\"}}, {\"userEnteredValue\": {\"stringValue\": \"E-470 at Smoky Hill Rd; Southlands\"}}, {\"userEnteredValue\": {\"stringValue\": \"https://example.com/storage/aurora-co/aurora-south\"}}]}, {\"values\": [{\"userEnteredValue\": {\"stringValue\": \"HL-TAMPA-01\"}}, {\"userEnteredValue\": {\"stringValue\": \"Harborline Self Storage, Tampa Westshore\"}}, {\"userEnteredValue\": {\"stringValue\": \"3301 W Palmetto Cove Blvd\"}}, {\"userEnteredValue\": {\"stringValue\": \"Tampa\"}}, {\"userEnteredValue\": {\"stringValue\": \"FL\"}}, {\"userEnteredValue\": {\"stringValue\": \"33607\"}}, {\"userEnteredValue\": {\"stringValue\": \"(813) 555-0188\"}}, {\"userEnteredValue\": {\"stringValue\": \"Mon to Fri 9am to 6pm; Sat 9am to 5pm; Sun 11am to 4pm\"}}, {\"userEnteredValue\": {\"stringValue\": \"Every day 6am to 9pm\"}}, {\"userEnteredValue\": {\"stringValue\": \"5x5, 5x10, 10x10, 10x15, 10x20\"}}, {\"userEnteredValue\": {\"stringValue\": \"yes\"}}, {\"userEnteredValue\": {\"stringValue\": \"climate-controlled units with humidity control; elevator to upper floors; keypad gate entry; 24-hour video recording; covered loading area; online rental and contactless move-in\"}}, {\"userEnteredValue\": {\"stringValue\": \"none\"}}, {\"userEnteredValue\": {\"stringValue\": \"Westshore Plaza; Tampa International Airport\"}}, {\"userEnteredValue\": {\"stringValue\": \"https://example.com/storage/tampa-fl/tampa-westshore\"}}]}]}]}, {\"properties\": {\"sheetId\": 2, \"title\": \"Briefs\", \"gridProperties\": {\"frozenRowCount\": 1, \"rowCount\": 500, \"columnCount\": 11}}, \"data\": [{\"startRow\": 0, \"startColumn\": 0, \"rowData\": [{\"values\": [{\"userEnteredValue\": {\"stringValue\": \"brief_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"submitted_at\"}}, {\"userEnteredValue\": {\"stringValue\": \"location_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"keyword\"}}, {\"userEnteredValue\": {\"stringValue\": \"city\"}}, {\"userEnteredValue\": {\"stringValue\": \"status\"}}, {\"userEnteredValue\": {\"stringValue\": \"approved_by\"}}, {\"userEnteredValue\": {\"stringValue\": \"test_mode\"}}, {\"userEnteredValue\": {\"stringValue\": \"run_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"note\"}}, {\"userEnteredValue\": {\"stringValue\": \"brief_json\"}}]}]}]}, {\"properties\": {\"sheetId\": 3, \"title\": \"Review Queue\", \"gridProperties\": {\"frozenRowCount\": 1, \"rowCount\": 500, \"columnCount\": 21}}, \"data\": [{\"startRow\": 0, \"startColumn\": 0, \"rowData\": [{\"values\": [{\"userEnteredValue\": {\"stringValue\": \"draft_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"created_at\"}}, {\"userEnteredValue\": {\"stringValue\": \"brief_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"location_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"keyword\"}}, {\"userEnteredValue\": {\"stringValue\": \"status\"}}, {\"userEnteredValue\": {\"stringValue\": \"audit_score\"}}, {\"userEnteredValue\": {\"stringValue\": \"blocking_issues\"}}, {\"userEnteredValue\": {\"stringValue\": \"issue_count\"}}, {\"userEnteredValue\": {\"stringValue\": \"issues\"}}, {\"userEnteredValue\": {\"stringValue\": \"ai_claim_flags\"}}, {\"userEnteredValue\": {\"stringValue\": \"needs_fact_count\"}}, {\"userEnteredValue\": {\"stringValue\": \"title\"}}, {\"userEnteredValue\": {\"stringValue\": \"meta_description\"}}, {\"userEnteredValue\": {\"stringValue\": \"word_count\"}}, {\"userEnteredValue\": {\"stringValue\": \"reviewer\"}}, {\"userEnteredValue\": {\"stringValue\": \"reviewed_at\"}}, {\"userEnteredValue\": {\"stringValue\": \"model\"}}, {\"userEnteredValue\": {\"stringValue\": \"cost_usd\"}}, {\"userEnteredValue\": {\"stringValue\": \"run_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"draft_markdown\"}}]}]}]}, {\"properties\": {\"sheetId\": 4, \"title\": \"Run Log\", \"gridProperties\": {\"frozenRowCount\": 1, \"rowCount\": 500, \"columnCount\": 8}}, \"data\": [{\"startRow\": 0, \"startColumn\": 0, \"rowData\": [{\"values\": [{\"userEnteredValue\": {\"stringValue\": \"run_id\"}}, {\"userEnteredValue\": {\"stringValue\": \"started_at\"}}, {\"userEnteredValue\": {\"stringValue\": \"finished_at\"}}, {\"userEnteredValue\": {\"stringValue\": \"briefs_found\"}}, {\"userEnteredValue\": {\"stringValue\": \"drafted\"}}, {\"userEnteredValue\": {\"stringValue\": \"failed\"}}, {\"userEnteredValue\": {\"stringValue\": \"total_cost_usd\"}}, {\"userEnteredValue\": {\"stringValue\": \"note\"}}]}]}]}]}",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   }
+  },
+  {
+   "id": "6f1c2a10-0000-4000-8000-000000000003",
+   "name": "Add status dropdowns",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    480,
+    0
+   ],
+   "notes": "Why HTTP: the Google Sheets node has no data validation operation.",
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://sheets.googleapis.com/v4/spreadsheets/' + $json.spreadsheetId + ':batchUpdate' }}",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googleDriveOAuth2Api",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "{\"requests\": [{\"setDataValidation\": {\"range\": {\"sheetId\": 3, \"startRowIndex\": 1, \"endRowIndex\": 500, \"startColumnIndex\": 5, \"endColumnIndex\": 6}, \"rule\": {\"condition\": {\"type\": \"ONE_OF_LIST\", \"values\": [{\"userEnteredValue\": \"AI draft, needs review\"}, {\"userEnteredValue\": \"Approved, ready\"}, {\"userEnteredValue\": \"Changes requested\"}]}, \"strict\": false, \"showCustomUi\": true}}}, {\"setDataValidation\": {\"range\": {\"sheetId\": 2, \"startRowIndex\": 1, \"endRowIndex\": 500, \"startColumnIndex\": 5, \"endColumnIndex\": 6}, \"rule\": {\"condition\": {\"type\": \"ONE_OF_LIST\", \"values\": [{\"userEnteredValue\": \"approved\"}, {\"userEnteredValue\": \"drafting\"}, {\"userEnteredValue\": \"drafted\"}, {\"userEnteredValue\": \"failed\"}]}, \"strict\": false, \"showCustomUi\": true}}}, {\"repeatCell\": {\"range\": {\"sheetId\": 3, \"startRowIndex\": 0, \"endRowIndex\": 1}, \"cell\": {\"userEnteredFormat\": {\"textFormat\": {\"bold\": true}}}, \"fields\": \"userEnteredFormat.textFormat.bold\"}}]}",
+    "options": {}
+   },
+   "credentials": {
+    "googleDriveOAuth2Api": {
+     "id": "YOUR-GOOGLE-DRIVE-CREDENTIAL-ID",
+     "name": "Google Drive account"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Run setup": {
+   "main": [
+    [
+     {
+      "node": "Create spreadsheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create spreadsheet": {
+   "main": [
+    [
+     {
+      "node": "Add status dropdowns",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Los_Angeles",
+  "availableInMCP": true
+ }
+}

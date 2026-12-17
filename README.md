@@ -2,6 +2,10 @@
 
 **Portfolio demo, not production.** Given a keyword and a city, it researches the top Google results, writes an SEO brief with a person, then drafts and audits a location page and puts it in a review queue. It runs on a made-up self-storage brand, Harborline Self Storage, with four invented locations.
 
+![Content pipeline dashboard showing briefs by status, average cost per draft and two drafts with audit scores](docs/images/dashboard.png)
+
+*Read-only dashboard of the test runs. The storage brand and its locations are made up.*
+
 **The idea:** a person does the judgment work with Claude (research and brief), n8n does the repeatable work (draft and audit), and a person approves at the end. **Nothing ever publishes.**
 
 **Status: built and tested 2026-12-04.** The skill ran end to end on 3 keyword/city pairs (one of them a gap check against an existing page). The n8n pipeline drafted and audited all three, a planted bad draft was caught (score 0, 4 blocking issues), and a forced failure on a live run sent the alert email and marked the brief failed. The pipeline is switched off and runs only when started by hand.

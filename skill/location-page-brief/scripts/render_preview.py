@@ -149,7 +149,7 @@ def render(path, out):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Preview: {html.escape(d['title'])}</title><style>{CSS}</style></head><body>
-<div class="banner"><div class="wrap"><strong>Demo preview, not a live page.</strong> AI draft from the n8n content pipeline (run #{d['run']}, {d['run_date']}), waiting for human review. Made-up brand and location (sample data).</div></div>
+<div class="banner"><div class="wrap"><strong>Preview, not a live page.</strong> AI draft from the n8n content pipeline (run #{d['run']}, {d['run_date']}), waiting for human review. Made-up brand and location (sample data).</div></div>
 <div class="wrap">
 <section class="panel serp"><h2>How it could show in Google</h2>
 <div class="t">{html.escape(d['title'])}</div><div class="u">{html.escape(url)}</div><div class="d">{html.escape(d['meta'])}</div></section>

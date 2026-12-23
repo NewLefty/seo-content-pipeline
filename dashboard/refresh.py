@@ -82,7 +82,7 @@ for r in tabs["Review Queue"]:
 
 now = datetime.now().astimezone()
 snapshot = {
-    "sheet": "Harborline demo: content pipeline (SAMPLE DATA)",
+    "sheet": "Harborline: content pipeline (SAMPLE DATA)",
     "sheet_id": SHEET_ID,
     "sample_data": True,
     "captured_at": now.strftime("%Y-%m-%d %-I:%M %p"),

@@ -1,5 +1,5 @@
 {
-  "_note": "SAMPLE DATA. Harborline Self Storage is a made-up brand. Every address, phone number, unit and feature below is invented for a portfolio demo. 555-01xx phone numbers are reserved for fiction. No real company's content was used.",
+  "_note": "SAMPLE DATA. Harborline Self Storage is a made-up brand. Every address, phone number, unit and feature below is invented for a portfolio build. 555-01xx phone numbers are reserved for fiction. No real company's content was used.",
   "brand": "Harborline Self Storage (sample)",
   "site_pages": {
     "_note": "Pages of the made-up site that drafts may link to. The site does not exist, so these are checked against this list, not fetched.",
@@ -108,7 +108,7 @@
         "Southlands"
       ],
       "page_url": "https://example.com/storage/aurora-co/aurora-south",
-      "_test_note": "gate_hours is left blank on purpose so the demo shows the NEEDS FACT marker."
+      "_test_note": "gate_hours is left blank on purpose so it shows the NEEDS FACT marker."
     },
     {
       "location_id": "HL-TAMPA-01",

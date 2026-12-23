@@ -1,5 +1,5 @@
 {
- "name": "Harborline demo: Error Alert (SAMPLE DATA)",
+ "name": "Harborline: Error Alert (SAMPLE DATA)",
  "nodes": [
   {
    "id": "8c3d0000-0000-4000-8000-000000000001",
@@ -29,9 +29,9 @@
     "resource": "message",
     "operation": "send",
     "sendTo": "you@example.com",
-    "subject": "={{ '[Harborline demo failed] ' + $json.workflow.name }}",
+    "subject": "={{ '[Harborline failed] ' + $json.workflow.name }}",
     "emailType": "text",
-    "message": "={{ 'Workflow: ' + $json.workflow.name + '\\nFailed step: ' + ($json.execution.lastNodeExecuted || 'unknown') + '\\nError: ' + ($json.execution.error?.message || 'no message') + '\\nRun: ' + ($json.execution.id || 'n/a') + '\\nLink: ' + ($json.execution.url || 'n/a') + '\\nTime: ' + $now.toISO() + '\\n\\nPortfolio demo (sample data). Any brief this run was drafting is now marked failed in the Briefs tab. To retry it, set its status back to approved.' }}",
+    "message": "={{ 'Workflow: ' + $json.workflow.name + '\\nFailed step: ' + ($json.execution.lastNodeExecuted || 'unknown') + '\\nError: ' + ($json.execution.error?.message || 'no message') + '\\nRun: ' + ($json.execution.id || 'n/a') + '\\nLink: ' + ($json.execution.url || 'n/a') + '\\nTime: ' + $now.toISO() + '\\n\\nPortfolio build (sample data). Any brief this run was drafting is now marked failed in the Briefs tab. To retry it, set its status back to approved.' }}",
     "options": {
      "appendAttribution": false
     }
@@ -127,7 +127,7 @@
     "width": 1100,
     "height": 520,
     "color": 1,
-    "content": "# Harborline demo: Error Alert (SAMPLE DATA)\nError handler for \"Harborline demo: Content Pipeline\". Portfolio demo with a made-up brand.\n\n### How it works\n1. **Alert:** sends an alert email the workflow, failed step, error and run link (Gmail is the verified alert path).\n2. **Mark failed:** finds the briefs that run had marked `drafting` and sets them to `failed` with the error, so a brief never sits stuck in `drafting`.\n\n### Systems and access\n- **Gmail:** `Gmail account`.\n- **Google Sheet:** Sheets API with `Google Drive account`.\n\n### If it fails\nn8n doesn't run an error workflow for its own error workflow; check failed executions. n8n runs error workflows only for production runs (schedule or production-mode test runs), not manual ones. Safe to re-run.\n\n### Changes\n- 2026-12-04: Built."
+    "content": "# Harborline: Error Alert (SAMPLE DATA)\nError handler for \"Harborline: Content Pipeline\". Portfolio build with a made-up brand.\n\n### How it works\n1. **Alert:** sends an alert email the workflow, failed step, error and run link (Gmail is the verified alert path).\n2. **Mark failed:** finds the briefs that run had marked `drafting` and sets them to `failed` with the error, so a brief never sits stuck in `drafting`.\n\n### Systems and access\n- **Gmail:** `Gmail account`.\n- **Google Sheet:** Sheets API with `Google Drive account`.\n\n### If it fails\nn8n doesn't run an error workflow for its own error workflow; check failed executions. n8n runs error workflows only for production runs (schedule or production-mode test runs), not manual ones. Safe to re-run.\n\n### Changes\n- 2026-12-04: Built."
    }
   }
  ],

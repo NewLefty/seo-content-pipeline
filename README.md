@@ -1,6 +1,6 @@
-# AI content pipeline for location pages (portfolio demo)
+# AI content pipeline for location pages (portfolio build)
 
-**Portfolio demo, not production.** Given a keyword and a city, it researches the top Google results, writes an SEO brief with a person, then drafts and audits a location page and puts it in a review queue. It runs on a made-up self-storage brand, Harborline Self Storage, with four invented locations.
+**Portfolio build, not production.** Given a keyword and a city, it researches the top Google results, writes an SEO brief with a person, then drafts and audits a location page and puts it in a review queue. It runs on a made-up self-storage brand, Harborline Self Storage, with four invented locations.
 
 ![Content pipeline dashboard showing briefs by status, average cost per draft and two drafts with audit scores](docs/images/dashboard.png)
 
@@ -22,11 +22,11 @@ Spec: [spec.md](spec.md). Dated prices and platform facts: [api-notes.md](api-no
 |---|---|
 | Location data (source of truth, sample) | [data/locations.json](data/locations.json) |
 | Claude Code skill (stages 1 and 2) | [skill/location-page-brief/](skill/location-page-brief/), copied or linked into `~/.claude/skills/location-page-brief` |
-| Google Sheet | "Harborline demo: content pipeline (SAMPLE DATA)", private. Tabs: About, Locations, Briefs, Review Queue, Run Log. Recreate it with `workflows/sheet-setup-one-time.json` |
-| Brief intake (hand-off from the skill) | n8n "Harborline demo: Brief Intake (SAMPLE DATA)". Export: [workflows/brief-intake.json](workflows/brief-intake.json) |
-| Content pipeline (stages 3 to 5) | n8n "Harborline demo: Content Pipeline (SAMPLE DATA)", **off** (run it with Execute workflow, or switch it on for the 15-minute schedule). Export: [workflows/content-pipeline.json](workflows/content-pipeline.json) |
+| Google Sheet | "Harborline: content pipeline (SAMPLE DATA)", private. Tabs: About, Locations, Briefs, Review Queue, Run Log. Recreate it with `workflows/sheet-setup-one-time.json` |
+| Brief intake (hand-off from the skill) | n8n "Harborline: Brief Intake (SAMPLE DATA)". Export: [workflows/brief-intake.json](workflows/brief-intake.json) |
+| Content pipeline (stages 3 to 5) | n8n "Harborline: Content Pipeline (SAMPLE DATA)", **off** (run it with Execute workflow, or switch it on for the 15-minute schedule). Export: [workflows/content-pipeline.json](workflows/content-pipeline.json) |
 | Dashboard (read-only, local) | [dashboard/index.html](dashboard/index.html), built by `dashboard/build_dashboard.py` from a saved Sheet snapshot (`dashboard/data/sheet-snapshot.json`). Refresh it after a pipeline run with `python3 dashboard/refresh.py`: reads the live Sheet through the `gws` command (read-only, your own Google sign-in, no keys in the repo), builds preview pages for new drafts, and rebuilds the page. Open it from a local web server, for example `python3 -m http.server 8791`, then http://127.0.0.1:8791/dashboard/ |
-| Error alert | n8n "Harborline demo: Error Alert (SAMPLE DATA)", on. Export: [workflows/error-alert.json](workflows/error-alert.json) |
+| Error alert | n8n "Harborline: Error Alert (SAMPLE DATA)", on. Export: [workflows/error-alert.json](workflows/error-alert.json) |
 | n8n folder | "📦 Harborline SEO Pipeline (Portfolio Build)" holds the three workflows above |
 | Reset helper (testing) | Deleted from n8n on 2026-12-06. Export kept: [workflows/reset-brief-helper.json](workflows/reset-brief-helper.json) (import it to re-run a test brief) |
 | Sheet setup (one-time, already run) | Deleted from n8n on 2026-12-06 after building the sheet. Export kept: [workflows/sheet-setup-one-time.json](workflows/sheet-setup-one-time.json) |
@@ -73,7 +73,7 @@ Say "brief for climate controlled storage in Plano" (or run `/location-page-brie
 | Brief with a price in the notes | Refused: "model text mentions a price or promotion: '$1'" |
 | Brief whose title names the wrong city | Refused: "title suggestion doesn't name Aurora" and "notes name another location's city: Plano" |
 | Intake: brief with a tampered street address (run #106579) | Rejected, nothing written: "required fact street does not match the Locations tab" |
-| Intake: the three real briefs (#106580, #106584, #106587) | Accepted into the Briefs tab. For this test run the briefs were approved by Claude, marked "Claude (test run)" in the sheet. In the live demo a person approves |
+| Intake: the three real briefs (#106580, #106584, #106587) | Accepted into the Briefs tab. For this test run the briefs were approved by Claude, marked "Claude (test run)" in the sheet. In a live setup a person approves |
 
 **Pipeline (stages 3 to 5)**
 
@@ -101,13 +101,13 @@ Every figure is from Apify's run record or OpenRouter's reply, added up with a s
 | One drafted and audited page (Sonnet draft + Haiku check), 6 finished pages | $0.0195 on average ($0.0178 to $0.0205) |
 | Of that, the AI claim check | $0.0004 to $0.0005 per page |
 | Planted bad draft (claim check only) | $0.0009 |
-| **Everything spent building and testing this demo** | **$0.1455** ($0.0077 Apify + $0.1379 OpenRouter, including $0.0193 lost to the audit bug) |
+| **Everything spent building and testing this build** | **$0.1455** ($0.0077 Apify + $0.1379 OpenRouter, including $0.0193 lost to the audit bug) |
 
 So one location page from search to review queue costs about **2 cents**, plus the person's review time. The skill's own reasoning runs in Claude Code and isn't counted here.
 
 ## Known limits
 
-- **Demo, not production.** Made-up brand and locations; the site links (`example.com/...`) don't exist, so they're checked against an allowed list instead of being fetched. External links are fetched live.
+- **Not production.** Made-up brand and locations; the site links (`example.com/...`) don't exist, so they're checked against an allowed list instead of being fetched. External links are fetched live.
 - **The pipeline is off.** Start it with Execute workflow in n8n. Switched on, it checks every 15 minutes and spends only when a brief is `approved` (about 2 cents a page, up to 3 per run). The failure email fires only on scheduled (production) runs, not on Execute workflow runs.
 - **The failure email was checked in the sending mailbox,** not in the receiving inbox.
 - **The brief approvals in testing were made by Claude** (marked as such in the Briefs tab), because no person was present for that test run. The approval step itself is the person saying "approve" in the skill.

@@ -1,5 +1,5 @@
 {
- "name": "Harborline demo: Brief Intake (SAMPLE DATA)",
+ "name": "Harborline: Brief Intake (SAMPLE DATA)",
  "nodes": [
   {
    "id": "7b2c0000-0000-4000-8000-000000000009",
@@ -21,7 +21,7 @@
    "credentials": {
     "httpHeaderAuth": {
      "id": "YOUR-INTAKE-LOCK-CREDENTIAL-ID",
-     "name": "Harborline demo: intake webhook lock (no one holds this key)"
+     "name": "Harborline: intake webhook lock (no one holds this key)"
     }
    },
    "notes": "Locked with a header key that no one holds, so the public URL always refuses. The skill runs this workflow through n8n's MCP server instead."
@@ -215,7 +215,7 @@
     "width": 1300,
     "height": 560,
     "color": 1,
-    "content": "# Harborline demo: Brief Intake (SAMPLE DATA)\nThe hand-off from the Claude Code skill `location-page-brief` to the production line. Portfolio demo with a made-up brand; nothing here touches a real company.\n\n### How it works\n1. **In:** the skill calls this workflow through n8n's MCP server only after a person approves the brief. Inputs: `approved_by` and the brief as JSON text. No public webhook, so no shared key to store.\n2. **Check:** the brief's required facts (street, city, state, ZIP, phone, hours, unit sizes) must match the Locations tab exactly; the location must exist; the brief ID must be new; the outline must have 4 to 7 sections.\n3. **Write:** a passing brief is appended to the Briefs tab with status `approved`, where \"Harborline demo: Content Pipeline\" picks it up. A failing brief is rejected with the list of reasons and nothing is written.\n\n### Systems and access\n- **Google Sheet** `Harborline demo: content pipeline (SAMPLE DATA)`, through the Sheets API with the `Google Drive account` credential (the Sheets credential needs reconnecting).\n\n### If it fails\nThe sheet read retries 3 times. The append does not retry (a lost reply could add the row twice). Safe to re-run: a brief already in the tab is rejected as a duplicate.\n\n### Changes\n- 2026-12-04: Built."
+    "content": "# Harborline: Brief Intake (SAMPLE DATA)\nThe hand-off from the Claude Code skill `location-page-brief` to the production line. Portfolio build with a made-up brand; nothing here touches a real company.\n\n### How it works\n1. **In:** the skill calls this workflow through n8n's MCP server only after a person approves the brief. Inputs: `approved_by` and the brief as JSON text. No public webhook, so no shared key to store.\n2. **Check:** the brief's required facts (street, city, state, ZIP, phone, hours, unit sizes) must match the Locations tab exactly; the location must exist; the brief ID must be new; the outline must have 4 to 7 sections.\n3. **Write:** a passing brief is appended to the Briefs tab with status `approved`, where \"Harborline: Content Pipeline\" picks it up. A failing brief is rejected with the list of reasons and nothing is written.\n\n### Systems and access\n- **Google Sheet** `Harborline: content pipeline (SAMPLE DATA)`, through the Sheets API with the `Google Drive account` credential (the Sheets credential needs reconnecting).\n\n### If it fails\nThe sheet read retries 3 times. The append does not retry (a lost reply could add the row twice). Safe to re-run: a brief already in the tab is rejected as a duplicate.\n\n### Changes\n- 2026-12-04: Built."
    }
   }
  ],

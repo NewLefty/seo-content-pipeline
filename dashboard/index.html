@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Harborline content pipeline: dashboard (demo, sample data)</title>
+<title>Harborline content pipeline: dashboard (sample data)</title>
 <style>
 :root{--ink:#1d2430;--text:#333c4a;--muted:#5b6575;--line:#e3e6eb;--bg:#f6f7f9;--accent:#0f5c8c;
 --red:#b42318;--red-bg:#fdecea;--amber:#8a4b00;--amber-bg:#fff4e5;--green:#1d7a46;--green-bg:#e6f4ec;--blue-bg:#e8f1f8}
@@ -83,18 +83,18 @@ code{font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}
 .metrics{grid-template-columns:1fr 1fr}.m:nth-child(2){border-right:0}.m:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .arrow{display:none}.kpi b{font-size:22px}}
 </style></head><body>
-<div class="banner"><div class="wrap"><strong>Demo, sample data, made-up brand.</strong> Harborline Self Storage and its locations are invented. Read-only view of a saved snapshot of the pipeline's Google Sheet (2026-12-06 3:39 PM). Nothing here publishes or writes back.</div></div>
+<div class="banner"><div class="wrap"><strong>Sample data, made-up brand.</strong> Harborline Self Storage and its locations are invented. Read-only view of a saved snapshot of the pipeline's Google Sheet (2026-12-06 3:39 PM). Nothing here publishes or writes back.</div></div>
 <div class="wrap">
 <div class="top">
 <div><h1>Harborline content pipeline</h1>
 <p>A person approves each brief with Claude. n8n drafts and audits the page, then puts it in the review queue. A person makes the final call. Nothing publishes on its own.</p></div>
-<nav aria-label="Sections"><a href="#queue">Review queue</a><a href="#test">Audit test</a><a href="#briefs">Briefs</a><a href="#runs">Run log</a></nav>
+<nav aria-label="Sections"><a href="#queue">Review queue</a><a href="#test">Audit check</a><a href="#briefs">Briefs</a><a href="#runs">Run log</a></nav>
 </div>
 
 <div class="overview">
 <div class="box"><h4>Briefs by status</h4>
 <div class="flow"><div class="stage st-approved"><b>0</b><span>Approved</span></div><span class="arrow" aria-hidden="true">&rarr;</span><div class="stage st-drafting"><b>0</b><span>Drafting</span></div><span class="arrow" aria-hidden="true">&rarr;</span><div class="stage st-drafted"><b>4</b><span>Drafted</span></div></div>
-<p class="failed"><b>1</b> failed (forced-failure test)</p></div>
+<p class="failed"><b>1</b> failed (forced failure check)</p></div>
 <div class="box"><h4>At a glance</h4><div class="kpis"><div class="kpi"><b>4</b><span>drafts waiting for review</span></div><div class="kpi"><b>0</b><span>blocking issues in those drafts</span></div><div class="kpi"><b>$0.0225</b><span>average cost per draft</span></div><div class="kpi"><b>$0.1492</b><span>total pipeline spend</span></div></div></div>
 </div>
 
@@ -172,7 +172,7 @@ code{font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}
 </section>
 
 <section id="test">
-<div class="s-head"><h2>Audit test: planted bad draft</h2><p>Built on purpose to prove the audit catches problems</p></div>
+<div class="s-head"><h2>Audit check: planted bad draft</h2><p>Built on purpose to prove the audit catches problems</p></div>
 <div class="split">
 <article class="draft test">
 <header class="d-head">
@@ -203,7 +203,7 @@ code{font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}
 <div class="s-head"><h2>Briefs</h2><p>What each draft was written from</p></div>
 <div class="table"><table><thead><tr><th>Location</th><th>Keyword</th><th>Search intent</th><th class=n>Target words</th><th class=n>Sections</th><th>Missing facts</th><th>Approved by</th><th>Status</th></tr></thead>
 <tbody><tr><td><b>Plano, TX</b></td><td>climate controlled storage</td><td>Local, ready to rent</td><td class=n>700 to 1,000</td><td class=n>6</td><td>None</td><td title="Claude (test run 2026-12-04, Donald not present)">Claude, test run</td><td><span class='pill p-drafted'>drafted</span></td></tr><tr><td><b>Mesa, AZ</b></td><td>boat and RV storage</td><td>Local, ready to rent</td><td class=n>600 to 900</td><td class=n>6</td><td>None</td><td title="Claude (test run 2026-12-04, Donald not present)">Claude, test run</td><td><span class='pill p-drafted'>drafted</span></td></tr><tr><td><b>Aurora, CO</b></td><td>self storage</td><td>Local, comparing options</td><td class=n>650 to 950</td><td class=n>6</td><td>gate_hours</td><td title="Claude (test run 2026-12-04, Donald not present)">Claude, test run</td><td><span class='pill p-drafted'>drafted</span></td></tr><tr class=test><td><b>Plano, TX</b><span class=tag>Test brief</span></td><td>climate controlled storage</td><td>Local, ready to rent</td><td class=n>700 to 1,000</td><td class=n>6</td><td>None</td><td title="Claude (test run 2026-12-04, planted bad draft test)">Claude, test run</td><td><span class='pill p-failed'>failed</span></td></tr><tr><td><b>Tampa, FL</b></td><td>climate controlled storage</td><td>Local, ready to rent</td><td class=n>900 to 1,300</td><td class=n>7</td><td>None</td><td title="Donald Wilson">Donald Wilson</td><td><span class='pill p-drafted'>drafted</span></td></tr></tbody></table></div>
-<p class="small">The failed brief is the forced-failure test: it sent an unknown model name on purpose to prove the error alert fires and the brief is marked failed.</p>
+<p class="small">The failed brief is the forced failure check: it sent an unknown model name on purpose to prove the error alert fires and the brief is marked failed.</p>
 </section>
 
 <section id="runs">

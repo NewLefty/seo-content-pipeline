@@ -1,11 +1,11 @@
 ---
 name: location-page-brief
-description: Research a keyword and city and write an SEO brief for a self-storage location page (demo build, Harborline Self Storage sample data). Pulls top Google results and People Also Ask with Apify, reads the ranking pages for free, writes a brief whose facts come only from the location data, optionally compares an existing page against the top results, and after a person approves, hands the brief to the n8n production line. Use when someone says "brief for <keyword> in <city>", "research <keyword> <city>", "gap check <page> against <keyword>", or runs /location-page-brief.
+description: Research a keyword and city and write an SEO brief for a self-storage location page (Harborline Self Storage sample data). Pulls top Google results and People Also Ask with Apify, reads the ranking pages for free, writes a brief whose facts come only from the location data, optionally compares an existing page against the top results, and after a person approves, hands the brief to the n8n production line. Use when someone says "brief for <keyword> in <city>", "research <keyword> <city>", "gap check <page> against <keyword>", or runs /location-page-brief.
 ---
 
 # Location page brief (stages 1 and 2)
 
-Portfolio demo. The brand, locations and pages are made up (`data/locations.json` in the build folder). Never research or copy a real storage company's content as if it were ours.
+Portfolio build. The brand, locations and pages are made up (`data/locations.json` in the build folder). Never research or copy a real storage company's content as if it were ours.
 
 Build folder: the root of this repository. Scripts are in `skill/location-page-brief/scripts/` there. Save working files under `samples/` with a short slug (for example `plano-climate`).
 
@@ -62,9 +62,9 @@ If it refuses, fix the notes and run it again. It writes `<brief_id>.json` and `
 Show the person the markdown brief (or the key parts: intent, outline, questions, length, missing facts). Ask: approve, change, or stop. Make any changes in the notes and rebuild.
 
 ### 7. Hand off to n8n (only after "approve")
-Run the n8n workflow **"Harborline demo: Brief Intake (SAMPLE DATA)"** (ID `YOUR-BRIEF-INTAKE-WORKFLOW-ID`) with the n8n MCP tool `n8n_test_workflow`: `method: "direct"`, `triggerNodeName: "Approved brief in"`, `data: {"approved_by": "<person's name>", "brief_json": "<the brief JSON file's contents as one string>"}`.
+Run the n8n workflow **"Harborline: Brief Intake (SAMPLE DATA)"** (ID `YOUR-BRIEF-INTAKE-WORKFLOW-ID`) with the n8n MCP tool `n8n_test_workflow`: `method: "direct"`, `triggerNodeName: "Approved brief in"`, `data: {"approved_by": "<person's name>", "brief_json": "<the brief JSON file's contents as one string>"}`.
 
-Then read the run with `n8n_executions` (mode `filtered`, nodes `Accepted` and `Rejected`). Accepted: tell the person the brief is in the Briefs tab as `approved`. The production line, **"Harborline demo: Content Pipeline (SAMPLE DATA)"** (ID `YOUR-CONTENT-PIPELINE-WORKFLOW-ID`), is normally switched off: the draft is written when someone clicks Execute workflow on it in n8n (about 2 to 3 cents a page), or within 15 minutes only if it has been switched on. Check with `n8n_get_workflow` (mode `minimal`, field `active`) before saying which. Rejected: show the reasons; nothing was written.
+Then read the run with `n8n_executions` (mode `filtered`, nodes `Accepted` and `Rejected`). Accepted: tell the person the brief is in the Briefs tab as `approved`. The production line, **"Harborline: Content Pipeline (SAMPLE DATA)"** (ID `YOUR-CONTENT-PIPELINE-WORKFLOW-ID`), is normally switched off: the draft is written when someone clicks Execute workflow on it in n8n (about 2 to 3 cents a page), or within 15 minutes only if it has been switched on. Check with `n8n_get_workflow` (mode `minimal`, field `active`) before saying which. Rejected: show the reasons; nothing was written.
 
 ### 8. Refresh the dashboard (after the pipeline has drafted the page)
 ```bash

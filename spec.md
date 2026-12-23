@@ -1,6 +1,6 @@
-# Spec: AI content pipeline for self-storage location pages (demo)
+# Spec: AI content pipeline for self-storage location pages
 
-Written 2026-12-04. Portfolio demo build. Sample data only: a made-up brand, Harborline Self Storage, with four invented locations in `data/locations.json`.
+Written 2026-12-04. Portfolio build. Sample data only: a made-up brand, Harborline Self Storage, with four invented locations in `data/locations.json`.
 
 ## The idea in one line
 
@@ -12,13 +12,13 @@ A person does the judgment work with Claude (research and brief), the automation
 |---|---|---|---|
 | 1. Research | Claude Code skill, with a person | `skill/location-page-brief/` | Top Google results, People Also Ask, headings and main points of the ranking pages |
 | 2. Brief | Claude Code skill, person approves | same | Brief as JSON and markdown. On approval, sent to the Briefs tab |
-| 3. Draft | n8n | "Harborline demo: Content Pipeline" | Draft written only from the brief's facts, with `[NEEDS FACT: ...]` where a fact is missing |
+| 3. Draft | n8n | "Harborline: Content Pipeline" | Draft written only from the brief's facts, with `[NEEDS FACT: ...]` where a fact is missing |
 | 4. Audit | n8n | same | Rules checks plus one AI check, score out of 100, list of issues |
 | 5. Review queue | n8n writes, a person decides | Google Sheet, Review Queue tab | Status "AI draft, needs review". A reviewer sets "Approved, ready" or "Changes requested". Approval only marks it ready |
 
 ## Data
 
-One Google Sheet, "Harborline demo: content pipeline (SAMPLE DATA)", with four tabs:
+One Google Sheet, "Harborline: content pipeline (SAMPLE DATA)", with four tabs:
 
 - **Locations:** one row per location, loaded from `data/locations.json`. The source of truth for required facts.
 - **Briefs:** one row per approved brief: `brief_id`, `submitted_at`, `location_id`, `keyword`, `city`, `status` (`approved`, `drafting`, `drafted`, `failed`), `approved_by`, `brief_json`, `run_id`, `note`.

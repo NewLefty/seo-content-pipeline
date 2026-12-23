@@ -1,5 +1,5 @@
 {
- "name": "Harborline demo: Reset brief to approved (test helper)",
+ "name": "Harborline: Reset brief to approved (test helper)",
  "nodes": [
   {
    "id": "ae5f0000-0000-4000-8000-000000000001",
@@ -21,7 +21,7 @@
    "credentials": {
     "httpHeaderAuth": {
      "id": "YOUR-INTAKE-LOCK-CREDENTIAL-ID",
-     "name": "Harborline demo: intake webhook lock (no one holds this key)"
+     "name": "Harborline: intake webhook lock (no one holds this key)"
     }
    },
    "notes": "Locked; run through n8n's MCP server with body {row: <Briefs row number>}."

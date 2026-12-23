@@ -134,7 +134,7 @@ flow_html = '<span class="arrow" aria-hidden="true">&rarr;</span>'.join(
 )
 failed_n = status_counts.get("failed", 0)
 failed_tests = sum(1 for b in briefs if b["status"] == "failed" and is_test(b))
-failed_note = " (forced-failure test)" if failed_n and failed_n == failed_tests else ""
+failed_note = " (forced failure check)" if failed_n and failed_n == failed_tests else ""
 other = sorted(set(status_counts) - set(FLOW) - {"failed"})
 other_html = "".join(f'<div class="stage"><b>{status_counts[s]}</b><span>{e(s)}</span></div>' for s in other)
 
@@ -180,7 +180,7 @@ check = "matches" if abs(run_total - queue_total) < 1e-9 else f"differs from the
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Harborline content pipeline: dashboard (demo, sample data)</title>
+<title>Harborline content pipeline: dashboard (sample data)</title>
 <style>
 :root{{--ink:#1d2430;--text:#333c4a;--muted:#5b6575;--line:#e3e6eb;--bg:#f6f7f9;--accent:#0f5c8c;
 --red:#b42318;--red-bg:#fdecea;--amber:#8a4b00;--amber-bg:#fff4e5;--green:#1d7a46;--green-bg:#e6f4ec;--blue-bg:#e8f1f8}}
@@ -262,12 +262,12 @@ code{{font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}}
 .metrics{{grid-template-columns:1fr 1fr}}.m:nth-child(2){{border-right:0}}.m:nth-child(-n+2){{border-bottom:1px solid var(--line)}}
 .arrow{{display:none}}.kpi b{{font-size:22px}}}}
 </style></head><body>
-<div class="banner"><div class="wrap"><strong>Demo, sample data, made-up brand.</strong> Harborline Self Storage and its locations are invented. Read-only view of a saved snapshot of the pipeline's Google Sheet ({e(snap['captured_at'])}). Nothing here publishes or writes back.</div></div>
+<div class="banner"><div class="wrap"><strong>Sample data, made-up brand.</strong> Harborline Self Storage and its locations are invented. Read-only view of a saved snapshot of the pipeline's Google Sheet ({e(snap['captured_at'])}). Nothing here publishes or writes back.</div></div>
 <div class="wrap">
 <div class="top">
 <div><h1>Harborline content pipeline</h1>
 <p>A person approves each brief with Claude. n8n drafts and audits the page, then puts it in the review queue. A person makes the final call. Nothing publishes on its own.</p></div>
-<nav aria-label="Sections"><a href="#queue">Review queue</a><a href="#test">Audit test</a><a href="#briefs">Briefs</a><a href="#runs">Run log</a></nav>
+<nav aria-label="Sections"><a href="#queue">Review queue</a><a href="#test">Audit check</a><a href="#briefs">Briefs</a><a href="#runs">Run log</a></nav>
 </div>
 
 <div class="overview">
@@ -283,7 +283,7 @@ code{{font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}}
 </section>
 
 <section id="test">
-<div class="s-head"><h2>Audit test: planted bad draft</h2><p>Built on purpose to prove the audit catches problems</p></div>
+<div class="s-head"><h2>Audit check: planted bad draft</h2><p>Built on purpose to prove the audit catches problems</p></div>
 <div class="split">
 {''.join(draft_card(r) for r in test_current)}
 <div class="box explain"><span class="test-label">Test, not a real page</span>
@@ -297,7 +297,7 @@ code{{font-size:13px;background:#eef1f5;padding:1px 5px;border-radius:4px}}
 <div class="s-head"><h2>Briefs</h2><p>What each draft was written from</p></div>
 <div class="table"><table><thead><tr><th>Location</th><th>Keyword</th><th>Search intent</th><th class=n>Target words</th><th class=n>Sections</th><th>Missing facts</th><th>Approved by</th><th>Status</th></tr></thead>
 <tbody>{''.join(brief_rows)}</tbody></table></div>
-<p class="small">The failed brief is the forced-failure test: it sent an unknown model name on purpose to prove the error alert fires and the brief is marked failed.</p>
+<p class="small">The failed brief is the forced failure check: it sent an unknown model name on purpose to prove the error alert fires and the brief is marked failed.</p>
 </section>
 
 <section id="runs">
